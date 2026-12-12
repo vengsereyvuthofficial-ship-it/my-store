@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نمو</title>
+<meta name="description" content="متابعون ومشاهدات وتفاعل لكل منصات التواصل، مع محفظة وطلبات تلقائية.">
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3D2E'/%3E%3Cpath d='M8 21l5-6 4 3 7-8' stroke='%23F5B133' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --board: #0F3D2E;
+  --board-deep: #0A2C21;
+  --board-text: #E6F0EA;
+  --board-muted: #9FC3B0;
+  --amber: #F5B133;
+  --amber-ink: #3A2600;
+  --paper: #F2F4EF;
+  --surface: #FFFFFF;
+  --ink: #18211C;
+  --ink-2: #4E5A54;
+  --line: #D5DBD2;
+  --moss: #2F6B4F;
+  --danger: #B3261E;
+  --sel: #FFF4DA;
+  --notice-bg: #E5EFE8;
+  --st-active-bg: #FFF0CC; --st-active: #6E4300;
+  --st-done-bg: #DCEDE2;   --st-done: #1D5539;
+  --st-part-bg: #E2EAF6;   --st-part: #23467A;
+  --st-bad-bg: #F7E0DE;    --st-bad: #8A1C17;
+  --st-rev-bg: #ECECEC;    --st-rev: #3F3F3F;
+  --r-board: 14px;
+  --r-input: 10px;
+  --r-pill: 999px;
+  --font-ui: "Readex Pro", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Reem Kufi", "Readex Pro", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111814;
+    --surface: #18211C;
+    --ink: #E6ECE8;
+    --ink-2: #A5B3AB;
+    --line: #2B3731;
+    --moss: #86C9A6;
+    --danger: #F2867E;
+    --sel: #2C2614;
+    --notice-bg: #1E2C25;
+    --st-active-bg: #3A2C0E; --st-active: #F7CE7A;
+    --st-done-bg: #173325;   --st-done: #96D7B3;
+    --st-part-bg: #1B2A40;   --st-part: #A9C4EE;
+    --st-bad-bg: #3A1A18;    --st-bad: #F3A39C;
+    --st-rev-bg: #2A2A2A;    --st-rev: #D0D0D0;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.7 var(--font-ui);
+}
+[hidden] { display: none !important; }
+a { color: var(--moss); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.35; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+
+/* ---------- top bar ---------- */
+.announce { background: var(--amber); color: var(--amber-ink); font-size: 14px; text-align: center; padding: 8px 16px; }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 27px; line-height: 1; color: var(--board); text-decoration: none; }
+@media (prefers-color-scheme: dark) { .brand { color: var(--amber); } }
+.spacer { flex: 1; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 0 20px; border-radius: var(--r-input); border: 1px solid transparent;
+  font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap;
+}
+.btn-sm { min-height: 40px; padding: 0 14px; font-size: 14px; }
+.btn-primary { background: var(--amber); color: var(--amber-ink); }
+.btn-primary:hover { background: #EBA620; }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--ink-2); }
+.btn-dark { background: var(--board); color: #fff; }
+.btn-dark:hover { background: #164A39; }
+.btn-block { width: 100%; }
+.btn[disabled] { opacity: .55; cursor: not-allowed; }
+.lang-btn { min-height: 40px; min-width: 44px; padding: 0 10px; border: 1px solid var(--line); background: transparent; border-radius: var(--r-input); font-size: 14px; font-weight: 600; }
+.balance-pill {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--r-pill);
+  background: var(--board); color: var(--amber); font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- the price board ---------- */
+.board { background: var(--board); color: var(--board-text); border-radius: var(--r-board); padding: 14px 16px 6px; }
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; color: var(--board-muted); padding-bottom: 8px; }
+.board-head strong { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--board-text); }
+.board-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 54px; border-top: 1px solid rgba(255,255,255,.09); }
+.board-tag { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,.08); color: #CFE3D7; white-space: nowrap; }
+.board-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.board-empty { padding: 22px 0 18px; color: var(--board-muted); font-size: 14px; border-top: 1px solid rgba(255,255,255,.09); }
+.flap { display: inline-flex; gap: 2px; direction: ltr; perspective: 300px; }
+.flap span {
+  position: relative; display: inline-block; min-width: .74em; padding: 1px 3px; text-align: center;
+  background: var(--board-deep); color: var(--amber); border-radius: 4px;
+  font-weight: 600; font-size: 19px; line-height: 1.3; font-variant-numeric: tabular-nums;
+}
+.flap span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.5); }
+.flap.big span { font-size: 30px; padding: 2px 5px; }
+.flap.flip span { animation: flip .55s cubic-bezier(.2,.7,.3,1) both; transform-origin: 50% 50%; }
+.flap.flip span:nth-child(2) { animation-delay: .05s; }
+.flap.flip span:nth-child(3) { animation-delay: .1s; }
+.flap.flip span:nth-child(4) { animation-delay: .15s; }
+.flap.flip span:nth-child(5) { animation-delay: .2s; }
+.flap.flip span:nth-child(n+6) { animation-delay: .25s; }
+@keyframes flip { from { transform: rotateX(-90deg); opacity: .3; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .flap.flip span { animation: none; } }
+
+/* ---------- landing ---------- */
+.hero { padding-block: 28px 12px; }
+.hero-grid > *, .order-grid > * { min-width: 0; }
+.hero-grid { display: grid; gap: 26px; }
+.hero h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 8.6vw, 58px); line-height: 1.22; color: var(--board); margin-bottom: 14px; }
+@media (prefers-color-scheme: dark) { .hero h1 { color: var(--board-text); } }
+.hero .lead { font-size: 18px; color: var(--ink-2); max-width: 36ch; margin-bottom: 22px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (min-width: 900px) {
+  .hero { padding-block: 64px 24px; }
+  .hero-grid { grid-template-columns: 1fr 1.05fr; align-items: center; gap: 48px; }
+}
+.section { padding-block: 44px 8px; }
+.section h2 { font-family: var(--font-display); font-weight: 700; font-size: 28px; margin-bottom: 18px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 16px 0; border-top: 2px solid var(--board); }
+.steps li::before { counter-increment: step; content: counter(step); font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--moss); }
+.steps h3 { font-size: 18px; margin-bottom: 4px; }
+.steps p { color: var(--ink-2); }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+.api-teaser { display: grid; gap: 14px; justify-items: start; }
+.api-teaser p { max-width: 60ch; color: var(--ink-2); }
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--ink-2); font-size: 14px; }
+footer .wrap { display: grid; gap: 8px; }
+
+/* ---------- service lists ---------- */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; min-height: 38px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface); font-size: 14px; }
+.chip[aria-pressed="true"] { background: var(--board); border-color: var(--board); color: #fff; }
+.chip small { opacity: .7; margin-inline-start: 4px; font-variant-numeric: tabular-nums; }
+.search { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-input); background: var(--surface); margin-bottom: 12px; }
+.svc-list { border: 1px solid var(--line); border-radius: var(--r-input); background: var(--surface); overflow: hidden; }
+.svc-cat { padding: 7px 14px; font-size: 13px; color: var(--ink-2); background: var(--paper); border-top: 1px solid var(--line); }
+.svc-list > :first-child { border-top: 0; }
+.svc-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; width: 100%;
+  padding: 12px 14px; border: 0; border-top: 1px solid var(--line); border-inline-start: 4px solid transparent;
+  background: none; text-align: start;
+}
+.svc-row:hover { background: var(--sel); }
+.svc-row[aria-checked="true"] { background: var(--sel); border-inline-start-color: var(--amber); }
+.svc-row .nm { font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.svc-row .meta { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 13px; color: var(--ink-2); }
+.svc-row .pr { grid-row: 1 / span 2; grid-column: 2; text-align: end; font-weight: 600; white-space: nowrap; }
+.svc-row .pr small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-2); }
+.list-empty { padding: 22px 16px; color: var(--ink-2); }
+.more { margin-top: 12px; }
+
+/* ---------- app ---------- */
+.app-body { padding: 18px 16px 104px; }
+.view-title { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin-bottom: 14px; }
+.view h2 { font-size: 18px; margin: 26px 0 10px; }
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom);
+}
+.tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px; font-size: 12px; color: var(--ink-2); text-decoration: none; }
+.tabbar a[aria-current="page"] { color: var(--board); font-weight: 600; box-shadow: inset 0 3px 0 var(--amber); }
+@media (prefers-color-scheme: dark) { .tabbar a[aria-current="page"] { color: var(--amber); } }
+@media (min-width: 900px) {
+  .tabbar { position: sticky; top: 60px; display: flex; justify-content: center; gap: 6px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--paper); padding: 0; }
+  .tabbar a { flex-direction: row; gap: 8px; min-height: 52px; padding: 0 18px; font-size: 15px; }
+  .tabbar a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--amber); }
+  .app-body { padding: 26px 16px 48px; }
+}
+
+.order-grid { display: grid; gap: 22px; }
+@media (min-width: 900px) {
+  .order-grid { grid-template-columns: 1.25fr 1fr; align-items: start; gap: 32px; }
+  .order-side { position: sticky; top: 132px; }
+  .svc-pick { max-height: 62vh; overflow-y: auto; }
+}
+.order-side { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-board); padding: 16px; }
+.picked { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.picked .nm { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+.picked .facts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.picked details { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.picked summary { cursor: pointer; color: var(--moss); }
+.picked .desc { white-space: pre-line; margin-top: 6px; overflow-wrap: anywhere; }
+.badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: var(--r-pill); background: var(--st-done-bg); color: var(--st-done); }
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label { font-weight: 600; font-size: 14px; }
+.hint { font-size: 13px; color: var(--ink-2); }
+.input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-input); background: var(--surface); }
+textarea.input { min-height: 130px; resize: vertical; line-height: 1.6; }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.total { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--board); color: var(--board-text); border-radius: var(--r-board); padding: 12px 14px; margin: 4px 0 12px; }
+.total > span:first-child { font-weight: 600; }
+.err { color: var(--danger); font-size: 14px; min-height: 1px; margin-bottom: 8px; }
+.err:empty { margin: 0; }
+.err a { color: inherit; font-weight: 600; }
+.notice { padding: 12px 14px; border-radius: var(--r-input); background: var(--notice-bg); font-size: 14px; }
+.select-hint { color: var(--ink-2); font-size: 14px; }
+
+.rows { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-input); background: var(--surface); }
+.rows > li { padding: 14px; border-top: 1px solid var(--line); }
+.rows > li:first-child { border-top: 0; }
+.rows .empty { color: var(--ink-2); }
+.o-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.o-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-weight: 600; overflow-wrap: anywhere; }
+.o-id { color: var(--ink-2); font-weight: 400; }
+.o-link { display: block; font-size: 13px; color: var(--ink-2); direction: ltr; text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.o-facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.status { flex: none; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: var(--r-pill); white-space: nowrap; }
+.s-active { background: var(--st-active-bg); color: var(--st-active); }
+.s-done { background: var(--st-done-bg); color: var(--st-done); }
+.s-part { background: var(--st-part-bg); color: var(--st-part); }
+.s-bad { background: var(--st-bad-bg); color: var(--st-bad); }
+.s-rev { background: var(--st-rev-bg); color: var(--st-rev); }
+.progress { height: 6px; border-radius: 99px; background: var(--paper); overflow: hidden; margin-top: 10px; }
+.progress i { display: block; height: 100%; background: var(--moss); }
+.o-actions { margin-top: 10px; }
+.amt-plus { color: var(--moss); font-weight: 600; }
+.amt-minus { font-weight: 600; }
+.tx-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.tx-row small { display: block; color: var(--ink-2); font-size: 13px; }
+
+.wallet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: var(--board); color: var(--board-text); border-radius: var(--r-board); padding: 18px 16px; }
+.wallet-head > span:first-child { font-weight: 600; }
+.topup-text { white-space: pre-line; margin-bottom: 14px; max-width: 62ch; }
+.pw-form { max-width: 420px; }
+
+.keybox { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0 14px; }
+.keybox code { flex: 1 1 220px; padding: 12px; border-radius: var(--r-input); background: var(--sel); word-break: break-all; font-size: 14px; }
+pre { direction: ltr; text-align: left; margin: 8px 0 0; padding: 12px 14px; border-radius: var(--r-input); background: var(--board-deep); color: #DDEFE4; overflow-x: auto; font-size: 13px; line-height: 1.6; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.api-doc { padding: 16px 0; border-top: 1px solid var(--line); }
+.api-doc h3 { font-size: 16px; }
+.api-doc p { color: var(--ink-2); font-size: 14px; margin-top: 2px; }
+.api-intro { color: var(--ink-2); max-width: 62ch; }
+
+/* ---------- auth dialog ---------- */
+dialog { border: 0; padding: 0; border-radius: var(--r-board); width: min(440px, calc(100% - 24px)); background: var(--surface); color: var(--ink); }
+dialog::backdrop { background: rgba(8, 28, 20, .6); }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr auto; border-bottom: 1px solid var(--line); }
+.auth-tabs button { min-height: 54px; border: 0; background: none; font-weight: 600; color: var(--ink-2); }
+.auth-tabs button[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--amber); }
+.auth-tabs .x { width: 54px; font-size: 22px; font-weight: 400; }
+.auth-body { padding: 18px 16px 20px; }
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 84px; z-index: 50; width: max-content; max-width: calc(100% - 32px);
+  background: var(--board); color: var(--board-text); padding: 12px 16px; border-radius: var(--r-input); font-size: 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18);
+}
+@media (min-width: 900px) { .toast { bottom: 28px; } }
+</style>
+</head>
+<body>
+<noscript><p style="padding:16px">This site needs JavaScript. / يحتاج هذا الموقع إلى تفعيل JavaScript.</p></noscript>
+<div class="announce" id="announce" hidden></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#/" id="brand">نمو</a>
+    <span class="spacer"></span>
+    <a class="balance-pill" href="#/wallet" id="balance-pill" hidden></a>
+    <button class="lang-btn" type="button" data-action="lang" id="lang-btn" aria-label="Language">EN</button>
+    <button class="btn btn-ghost btn-sm" type="button" data-action="open-login" id="login-btn" data-i18n="nav_login"></button>
+    <button class="btn btn-ghost btn-sm" type="button" data-action="logout" id="logout-btn" hidden data-i18n="nav_logout"></button>
+  </div>
+</header>
+
+<!-- ================= Landing (visitors) ================= -->
+<main id="landing">
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 data-i18n="hero_title"></h1>
+        <p class="lead" data-i18n="hero_lead"></p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-action="open-register" data-i18n="cta_register"></button>
+          <a class="btn btn-ghost" href="#prices" data-i18n="cta_prices"></a>
+        </div>
+      </div>
+      <div class="board">
+        <div class="board-head"><strong data-i18n="board_title"></strong><span data-i18n="board_per"></span></div>
+        <div id="board-rows"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="steps-h">
+    <h2 id="steps-h" data-i18n="steps_title"></h2>
+    <ol class="steps">
+      <li><div><h3 data-i18n="step1_t"></h3><p data-i18n="step1_d"></p></div></li>
+      <li><div><h3 data-i18n="step2_t"></h3><p data-i18n="step2_d"></p></div></li>
+      <li><div><h3 data-i18n="step3_t"></h3><p data-i18n="step3_d"></p></div></li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="prices" aria-labelledby="prices-h">
+    <h2 id="prices-h" data-i18n="prices_title"></h2>
+    <div class="chips" id="pub-chips"></div>
+    <input class="search" id="pub-search" type="search" autocomplete="off" data-i18n-ph="search_ph">
+    <div class="svc-list" id="pub-list"></div>
+    <button class="btn btn-ghost more" type="button" id="pub-more" hidden data-i18n="show_more"></button>
+  </section>
+
+  <section class="section wrap api-teaser" aria-labelledby="api-h">
+    <h2 id="api-h" data-i18n="api_title"></h2>
+    <p data-i18n="api_lead"></p>
+    <button class="btn btn-dark" type="button" data-action="open-register" data-i18n="cta_register"></button>
+  </section>
+</main>
+
+<!-- ================= App (logged in) ================= -->
+<main id="app" hidden>
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#/order" data-tab="order"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span data-i18n="tab_order"></span></a>
+    <a href="#/orders" data-tab="orders"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span data-i18n="tab_orders"></span></a>
+    <a href="#/wallet" data-tab="wallet"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></svg><span data-i18n="tab_wallet"></span></a>
+    <a href="#/api" data-tab="api"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg><span data-i18n="tab_api"></span></a>
+  </nav>
+
+  <div class="wrap app-body">
+    <!-- New order -->
+    <section class="view" id="v-order">
+      <div class="order-grid">
+        <div>
+          <h1 class="view-title" data-i18n="choose_service"></h1>
+          <div class="chips" id="ord-chips"></div>
+          <input class="search" id="ord-search" type="search" autocomplete="off" data-i18n-ph="search_ph">
+          <div class="svc-list svc-pick" id="ord-list" role="radiogroup" aria-labelledby="ord-list-label"></div>
+          <span id="ord-list-label" hidden data-i18n="choose_service"></span>
+          <button class="btn btn-ghost more" type="button" id="ord-more" hidden data-i18n="show_more"></button>
+        </div>
+        <form class="order-side" id="order-form" novalidate>
+          <div class="picked" id="picked"><p class="select-hint" data-i18n="pick_first"></p></div>
+          <div class="field">
+            <label for="o-link" data-i18n="link_label"></label>
+            <input class="input" id="o-link" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://">
+          </div>
+          <div class="field" id="f-qty">
+            <label for="o-qty" data-i18n="qty_label"></label>
+            <input class="input" id="o-qty" type="number" inputmode="numeric" dir="ltr" min="1" step="1">
+            <span class="hint" id="qty-hint"></span>
+          </div>
+          <div class="field" id="f-comments" hidden>
+            <label for="o-comments" data-i18n="comments_label"></label>
+            <textarea class="input" id="o-comments" dir="auto"></textarea>
+            <span class="hint" id="comments-hint"></span>
+          </div>
+          <div class="total"><span data-i18n="total"></span><span class="flap" id="o-total" aria-live="polite"></span></div>
+          <p class="err" id="o-err" role="alert"></p>
+          <button class="btn btn-primary btn-block" id="o-submit" type="submit" data-i18n="place_order"></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- My orders -->
+    <section class="view" id="v-orders" hidden>
+      <h1 class="view-title" data-i18n="tab_orders"></h1>
+      <ul class="rows" id="orders-list"></ul>
+      <button class="btn btn-ghost more" type="button" id="orders-more" hidden data-i18n="load_more"></button>
+    </section>
+
+    <!-- Wallet -->
+    <section class="view" id="v-wallet" hidden>
+      <h1 class="view-title" data-i18n="tab_wallet"></h1>
+      <div class="wallet-head"><span data-i18n="balance_label"></span><span class="flap big" id="w-balance"></span></div>
+      <h2 data-i18n="topup_title"></h2>
+      <p class="topup-text" id="w-topup"></p>
+      <a class="btn btn-primary" id="w-support" target="_blank" rel="noopener" hidden data-i18n="contact_support"></a>
+      <h2 data-i18n="tx_title"></h2>
+      <ul class="rows" id="tx-list"></ul>
+      <h2 data-i18n="pw_title"></h2>
+      <form class="pw-form" id="pw-form" novalidate>
+        <div class="field"><label for="pw-current" data-i18n="pw_current"></label><input class="input" id="pw-current" type="password" dir="ltr" autocomplete="current-password"></div>
+        <div class="field"><label for="pw-next" data-i18n="pw_next"></label><input class="input" id="pw-next" type="password" dir="ltr" autocomplete="new-password"><span class="hint" data-i18n="password_hint"></span></div>
+        <p class="err" id="pw-err" role="alert"></p>
+        <button class="btn btn-ghost" type="submit" data-i18n="pw_save"></button>
+      </form>
+    </section>
+
+    <!-- API -->
+    <section class="view" id="v-api" hidden>
+      <h1 class="view-title" data-i18n="api_page_title"></h1>
+      <p class="api-intro" data-i18n="api_lead"></p>
+      <h2 data-i18n="api_key_title"></h2>
+      <p id="api-key-state"></p>
+      <div id="api-key-new" hidden>
+        <p data-i18n="api_key_show"></p>
+        <div class="keybox"><code id="api-key-value" dir="ltr"></code><button class="btn btn-ghost btn-sm" type="button" data-action="copy-key" id="copy-key" data-i18n="copy"></button></div>
+      </div>
+      <button class="btn btn-dark" type="button" data-action="create-key" id="api-key-btn"></button>
+      <h2 data-i18n="api_endpoint"></h2>
+      <pre><code id="api-url"></code></pre>
+      <p class="hint" style="margin-top:8px" data-i18n="api_method"></p>
+      <div id="api-docs" style="margin-top:14px"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="footer-note" data-i18n="footer_note"></p>
+    <p><a id="footer-support" target="_blank" rel="noopener" hidden data-i18n="support"></a></p>
+    <p id="footer-copy"></p>
+  </div>
+</footer>
+
+<dialog id="auth" aria-labelledby="auth-title">
+  <div class="auth-tabs" role="tablist">
+    <button type="button" role="tab" id="tab-login" data-action="auth-tab" data-mode="login" data-i18n="auth_login"></button>
+    <button type="button" role="tab" id="tab-register" data-action="auth-tab" data-mode="register" data-i18n="auth_register"></button>
+    <button type="button" class="x" data-action="close-auth" aria-label="Close">×</button>
+  </div>
+  <form class="auth-body" id="auth-form" novalidate>
+    <h2 id="auth-title" hidden></h2>
+    <p class="notice" id="auth-notice" hidden></p>
+    <div class="field" style="margin-top:4px">
+      <label for="a-email" data-i18n="email"></label>
+      <input class="input" id="a-email" type="email" dir="ltr" autocomplete="email" required>
+    </div>
+    <div class="field">
+      <label for="a-pass" data-i18n="password"></label>
+      <input class="input" id="a-pass" type="password" dir="ltr" autocomplete="current-password" required minlength="8">
+      <span class="hint" id="a-pass-hint" hidden data-i18n="password_hint"></span>
+    </div>
+    <p class="err" id="a-err" role="alert"></p>
+    <button class="btn btn-primary btn-block" id="a-submit" type="submit"></button>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+// ------------------------------------------------------------------
+// Text in both languages
+// ------------------------------------------------------------------
+const I18N = {
+  ar: {
+    title_suffix: 'خدمات منصات التواصل',
+    nav_login: 'دخول', nav_logout: 'خروج',
+    hero_title: 'متابعون ومشاهدات وتفاعل لكل المنصات',
+    hero_lead: 'اختر الخدمة، الصق الرابط، وادفع من محفظتك. يبدأ التنفيذ تلقائيًا وتتابع حالته من حسابك.',
+    cta_register: 'أنشئ حسابك', cta_prices: 'تصفّح الأسعار',
+    board_title: 'أسعار اليوم', board_per: 'السعر لكل 1000',
+    board_empty: 'تظهر الأسعار هنا بعد إضافة الخدمات.',
+    steps_title: 'كيف يعمل',
+    step1_t: 'أنشئ حسابك', step1_d: 'بريد إلكتروني وكلمة مرور فقط.',
+    step2_t: 'اشحن محفظتك', step2_d: 'رصيدك يبقى في حسابك وتدفع منه لكل طلب.',
+    step3_t: 'اطلب وتابع', step3_d: 'يُرسل طلبك فورًا وتتحدّث حالته تلقائيًا حتى يكتمل.',
+    prices_title: 'كل الخدمات والأسعار',
+    search_ph: 'ابحث، مثلًا: متابعين انستغرام',
+    all: 'الكل', show_more: 'عرض المزيد',
+    no_results: 'لا توجد خدمة بهذا البحث. جرّب كلمة أخرى أو منصة مختلفة.',
+    no_services: 'لا توجد خدمات متاحة حاليًا.',
+    limits: 'من {min} إلى {max}', per_1000: 'لكل 1000',
+    api_title: 'لديك موقع؟ اربطه بمتجرنا',
+    api_lead: 'واجهة API بنفس صيغة لوحات SMM المعروفة: اجلب الخدمات، أرسل الطلبات، وتابع الحالة والرصيد من موقعك.',
+    footer_note: 'تنفيذ الخدمات يعتمد على المنصات نفسها، وقد تتغيّر الأعداد بمرور الوقت.',
+    support: 'تواصل مع الدعم',
+    tab_order: 'طلب جديد', tab_orders: 'طلباتي', tab_wallet: 'المحفظة', tab_api: 'API',
+    choose_service: 'اختر الخدمة',
+    pick_first: 'اختر خدمة من القائمة لتظهر تفاصيلها هنا.',
+    link_label: 'الرابط أو اسم المستخدم',
+    qty_label: 'الكمية', qty_hint: 'من {min} إلى {max}',
+    comments_label: 'التعليقات، كل تعليق في سطر',
+    comments_hint: '{n} تعليق، الحد من {min} إلى {max}',
+    total: 'المجموع', place_order: 'اطلب الآن', placing: 'جارٍ الإرسال…',
+    refill_badge: 'يشمل التعويض', details: 'تفاصيل الخدمة', price_line: '{price} لكل 1000',
+    order_sent: 'تم إرسال الطلب #{id}',
+    order_failed: 'لم يُقبل الطلب #{id}، وأُعيد المبلغ إلى محفظتك.',
+    order_review: 'الطلب #{id} قيد المراجعة، وسنحدّث حالته بعد التأكد.',
+    balance_label: 'رصيدك',
+    not_enough: 'رصيدك لا يكفي لهذا الطلب.', add_funds: 'اشحن المحفظة',
+    orders_empty: 'لا توجد طلبات بعد. اطلب أول خدمة من «طلب جديد».',
+    load_more: 'طلبات أقدم',
+    refill: 'طلب تعويض', refill_sent: 'تم طلب التعويض للطلب #{id}',
+    delivered: 'وصل {done} من {q}', start_count: 'العدد عند البدء {n}',
+    refunded: 'استُرجع {amount}', quantity_n: 'الكمية {n}',
+    topup_title: 'شحن الرصيد', contact_support: 'تواصل مع الدعم',
+    tx_title: 'سجل الحركات', tx_empty: 'لا توجد حركات بعد.',
+    tx_deposit: 'شحن رصيد', tx_order: 'الطلب #{id}', tx_refund: 'استرجاع للطلب #{id}', tx_adjust: 'تعديل من الدعم',
+    pw_title: 'تغيير كلمة المرور', pw_current: 'كلمة المرور الحالية', pw_next: 'كلمة المرور الجديدة',
+    pw_save: 'حفظ كلمة المرور', pw_saved: 'تم تغيير كلمة المرور',
+    e_wrong_password: 'كلمة المرور الحالية غير صحيحة.',
+    api_page_title: 'الربط عبر API',
+    api_key_title: 'مفتاحك',
+    api_key_none: 'لم تُنشئ مفتاحًا بعد.',
+    api_key_has: 'لديك مفتاح فعّال. إنشاء مفتاح جديد يوقف القديم فورًا.',
+    api_key_create: 'أنشئ مفتاحًا', api_key_recreate: 'أنشئ مفتاحًا جديدًا',
+    api_key_confirm: 'سيتوقف المفتاح الحالي عن العمل. هل تريد المتابعة؟',
+    api_key_show: 'انسخ المفتاح الآن، فلن يظهر مرة أخرى:',
+    copy: 'نسخ', copied: 'تم النسخ',
+    api_endpoint: 'عنوان الطلبات',
+    api_method: 'أرسل كل طلب بطريقة POST ومعه key وaction.',
+    doc_services: 'قائمة الخدمات', doc_services_d: 'الأسعار لكل 1000.',
+    doc_add: 'طلب جديد', doc_add_d: 'لخدمات التعليقات أرسل comments بدل quantity، كل تعليق في سطر.',
+    doc_status: 'حالة الطلب', doc_status_d: 'لعدة طلبات أرسل orders=1,2,3 (حتى 100).',
+    doc_balance: 'الرصيد', doc_balance_d: '',
+    doc_refill: 'طلب تعويض', doc_refill_d: 'للخدمات التي تشمل التعويض.',
+    auth_login: 'تسجيل الدخول', auth_register: 'حساب جديد',
+    email: 'البريد الإلكتروني', password: 'كلمة المرور', password_hint: '8 أحرف على الأقل',
+    login_btn: 'دخول', register_btn: 'إنشاء الحساب', wait: 'لحظة…',
+    st_submitting: 'قيد الإرسال', st_pending: 'قيد الانتظار', st_in_progress: 'قيد التنفيذ', st_processing: 'قيد المعالجة',
+    st_completed: 'مكتمل', st_partial: 'مكتمل جزئيًا', st_canceled: 'ملغى', st_failed: 'لم يُنفّذ', st_review: 'قيد المراجعة',
+    e_bad_email: 'أدخل بريدًا إلكترونيًا صحيحًا.',
+    e_weak_password: 'كلمة المرور يجب أن تكون 8 أحرف على الأقل.',
+    e_email_taken: 'هذا البريد مسجّل مسبقًا. سجّل الدخول بدلًا من ذلك.',
+    e_bad_login: 'البريد أو كلمة المرور غير صحيحة.',
+    e_blocked: 'هذا الحساب موقوف. تواصل مع الدعم.',
+    e_rate: 'محاولات كثيرة في وقت قصير. انتظر قليلًا ثم أعد المحاولة.',
+    e_bad_quantity: 'الكمية يجب أن تكون عددًا صحيحًا من {min} إلى {max}.',
+    e_bad_link: 'أدخل رابطًا أو اسم مستخدم صحيحًا بدون مسافات.',
+    e_bad_comments: 'اكتب تعليقًا واحدًا على الأقل، كل تعليق في سطر.',
+    e_bad_service: 'هذه الخدمة غير متاحة الآن. اختر خدمة أخرى.',
+    e_no_refill: 'التعويض غير متاح لهذا الطلب الآن.',
+    e_provider: 'تعذّر إتمام العملية الآن. أعد المحاولة بعد قليل.',
+    e_auth: 'انتهت جلستك. سجّل الدخول مرة أخرى.',
+    e_network: 'لا يوجد اتصال، أو أن الخادم لا يستجيب. تحقّق من الإنترنت وأعد المحاولة.',
+    e_server: 'حدث خطأ في الخادم. أعد المحاولة.',
+  },
+  en: {
+    title_suffix: 'Social media services',
+    nav_login: 'Log in', nav_logout: 'Log out',
+    hero_title: 'Followers, views and engagement for every platform',
+    hero_lead: 'Pick a service, paste your link and pay from your wallet. Delivery starts automatically and you can follow it from your account.',
+    cta_register: 'Create your account', cta_prices: 'Browse prices',
+    board_title: "Today's prices", board_per: 'Price per 1000',
+    board_empty: 'Prices show here once services are added.',
+    steps_title: 'How it works',
+    step1_t: 'Create an account', step1_d: 'Just an email and a password.',
+    step2_t: 'Add funds', step2_d: 'Your balance stays in your account and pays for each order.',
+    step3_t: 'Order and track', step3_d: 'Your order is sent right away and its status updates by itself until it completes.',
+    prices_title: 'All services and prices',
+    search_ph: 'Search, e.g. Instagram followers',
+    all: 'All', show_more: 'Show more',
+    no_results: 'No service matches. Try another word or platform.',
+    no_services: 'No services are available right now.',
+    limits: '{min} to {max}', per_1000: 'per 1000',
+    api_title: 'Have your own site? Connect it to us',
+    api_lead: 'An API in the standard SMM panel format: fetch services, send orders and track status and balance from your own site.',
+    footer_note: 'Delivery depends on each platform, and counts can change over time.',
+    support: 'Contact support',
+    tab_order: 'New order', tab_orders: 'My orders', tab_wallet: 'Wallet', tab_api: 'API',
+    choose_service: 'Choose a service',
+    pick_first: 'Choose a service from the list to see its details here.',
+    link_label: 'Link or username',
+    qty_label: 'Quantity', qty_hint: '{min} to {max}',
+    comments_label: 'Comments, one per line',
+    comments_hint: '{n} comments, limit {min} to {max}',
+    total: 'Total', place_order: 'Place order', placing: 'Sending…',
+    refill_badge: 'Refill included', details: 'Service details', price_line: '{price} per 1000',
+    order_sent: 'Order #{id} sent',
+    order_failed: 'Order #{id} was not accepted and the amount went back to your wallet.',
+    order_review: 'Order #{id} is under review. Its status updates once confirmed.',
+    balance_label: 'Your balance',
+    not_enough: "Your balance doesn't cover this order.", add_funds: 'Add funds',
+    orders_empty: 'No orders yet. Place your first one from New order.',
+    load_more: 'Older orders',
+    refill: 'Request refill', refill_sent: 'Refill requested for order #{id}',
+    delivered: '{done} of {q} delivered', start_count: 'Start count {n}',
+    refunded: '{amount} refunded', quantity_n: 'Quantity {n}',
+    topup_title: 'Add funds', contact_support: 'Contact support',
+    tx_title: 'Activity', tx_empty: 'No activity yet.',
+    tx_deposit: 'Deposit', tx_order: 'Order #{id}', tx_refund: 'Refund for order #{id}', tx_adjust: 'Adjustment by support',
+    pw_title: 'Change password', pw_current: 'Current password', pw_next: 'New password',
+    pw_save: 'Save password', pw_saved: 'Password changed',
+    e_wrong_password: 'Current password is wrong.',
+    api_page_title: 'Connect with the API',
+    api_key_title: 'Your key',
+    api_key_none: "You haven't created a key yet.",
+    api_key_has: 'You have an active key. Creating a new one stops the old one right away.',
+    api_key_create: 'Create key', api_key_recreate: 'Create new key',
+    api_key_confirm: 'Your current key will stop working. Continue?',
+    api_key_show: "Copy your key now. It won't be shown again:",
+    copy: 'Copy', copied: 'Copied',
+    api_endpoint: 'Endpoint',
+    api_method: 'Send every request as POST with key and action.',
+    doc_services: 'Service list', doc_services_d: 'Prices are per 1000.',
+    doc_add: 'New order', doc_add_d: 'For comment services send comments instead of quantity, one per line.',
+    doc_status: 'Order status', doc_status_d: 'For several orders send orders=1,2,3 (up to 100).',
+    doc_balance: 'Balance', doc_balance_d: '',
+    doc_refill: 'Refill', doc_refill_d: 'For services that include refill.',
+    auth_login: 'Log in', auth_register: 'Sign up',
+    email: 'Email', password: 'Password', password_hint: 'At least 8 characters',
+    login_btn: 'Log in', register_btn: 'Create account', wait: 'One moment…',
+    st_submitting: 'Sending', st_pending: 'Pending', st_in_progress: 'In progress', st_processing: 'Processing',
+    st_completed: 'Completed', st_partial: 'Partial', st_canceled: 'Canceled', st_failed: 'Not placed', st_review: 'Under review',
+    e_bad_email: 'Enter a valid email.',
+    e_weak_password: 'Password must be at least 8 characters.',
+    e_email_taken: 'This email is already registered. Log in instead.',
+    e_bad_login: 'Wrong email or password.',
+    e_blocked: 'This account is blocked. Contact support.',
+    e_rate: 'Too many attempts. Wait a moment and try again.',
+    e_bad_quantity: 'Quantity must be a whole number from {min} to {max}.',
+    e_bad_link: 'Enter a valid link or username, without spaces.',
+    e_bad_comments: 'Write at least one comment, one per line.',
+    e_bad_service: 'This service is not available right now. Choose another one.',
+    e_no_refill: 'Refill is not available for this order right now.',
+    e_provider: "That didn't go through. Try again in a moment.",
+    e_auth: 'Your session ended. Please log in again.',
+    e_network: 'No connection, or the server is not responding. Check your internet and try again.',
+    e_server: 'Server error. Please try again.',
+  },
+};
+
+const PLATFORMS = [
+  ['instagram', 'إنستغرام', 'Instagram', /insta|\big\b|انستا|انستغرام|انستقرام/i],
+  ['tiktok', 'تيك توك', 'TikTok', /tik\s?tok|تيك\s?توك/i],
+  ['youtube', 'يوتيوب', 'YouTube', /you\s?tube|\byt\b|يوتيوب/i],
+  ['facebook', 'فيسبوك', 'Facebook', /face\s?book|\bfb\b|فيس\s?بوك/i],
+  ['telegram', 'تيليجرام', 'Telegram', /telegram|\btg\b|تيليجرام|تلغرام|تليجرام/i],
+  ['x', 'إكس (تويتر)', 'X (Twitter)', /twitter|tweet|\bx\b|تويتر/i],
+  ['threads', 'ثريدز', 'Threads', /threads/i],
+  ['snapchat', 'سناب شات', 'Snapchat', /snap\s?chat|سناب/i],
+  ['spotify', 'سبوتيفاي', 'Spotify', /spotify/i],
+  ['twitch', 'تويتش', 'Twitch', /twitch/i],
+  ['kick', 'كيك', 'Kick', /\bkick\b/i],
+  ['discord', 'ديسكورد', 'Discord', /discord/i],
+  ['linkedin', 'لينكدإن', 'LinkedIn', /linked\s?in/i],
+  ['whatsapp', 'واتساب', 'WhatsApp', /whats\s?app|واتس/i],
+  ['soundcloud', 'ساوند كلاود', 'SoundCloud', /soundcloud/i],
+  ['pinterest', 'بنترست', 'Pinterest', /pinterest/i],
+  ['reddit', 'ريديت', 'Reddit', /reddit/i],
+  ['google', 'جوجل', 'Google', /google/i],
+  ['website', 'زيارات المواقع', 'Website traffic', /traffic|website|visitors|زيارات/i],
+];
+const PLATFORM_ORDER = PLATFORMS.map((p) => p[0]).concat('other');
+
+// Arabic words people type, mapped to the English words providers use in names
+const SYNONYMS = {
+  'متابعين': ['follower'], 'متابعون': ['follower'], 'متابع': ['follower'], 'فولو': ['follower'], 'فولورز': ['follower'],
+  'مشاهدات': ['view'], 'مشاهده': ['view'], 'مشاهدين': ['view', 'viewer'],
+  'لايكات': ['like'], 'لايك': ['like'], 'اعجابات': ['like'], 'اعجاب': ['like'],
+  'تعليقات': ['comment'], 'تعليق': ['comment'], 'كومنت': ['comment'],
+  'مشتركين': ['subscriber', 'member'], 'مشترك': ['subscriber', 'member'], 'اشتراكات': ['subscriber'],
+  'اعضاء': ['member'], 'عضو': ['member'],
+  'مشاركات': ['share'], 'مشاركه': ['share'], 'حفظ': ['save'], 'ستوري': ['story'], 'قصص': ['story'],
+  'بث': ['live', 'stream'], 'لايف': ['live'], 'ريلز': ['reel'], 'زيارات': ['traffic', 'visit'], 'تفاعل': ['engagement', 'reaction'],
+};
+
+// ------------------------------------------------------------------
+// State & helpers
+// ------------------------------------------------------------------
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let lang = 'ar';
+try { lang = localStorage.getItem('lang') === 'en' ? 'en' : 'ar'; } catch {}
+
+const state = {
+  config: {},
+  services: [],
+  byId: new Map(),
+  me: null,
+  selected: null,
+  pub: { platform: 'all', q: '', limit: 30 },
+  ord: { platform: 'all', q: '', limit: 60 },
+  orders: [],
+  ordersEnd: false,
+  pendingService: null,
+  view: null,
+  authMode: 'login',
+};
+let ordersTimer = null;
+let boardTimer = null;
+let toastTimer = null;
+
+function t(key, vars) {
+  let s = (I18N[lang] && I18N[lang][key]) ?? I18N.ar[key] ?? key;
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.split('{' + k + '}').join(v);
+  return s;
+}
+function normalize(s) {
+  return String(s || '').toLowerCase()
+    .replace(/[ً-ٟـ]/g, '')
+    .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+}
+function platformOf(s) {
+  for (const text of [s.category_en, s.category, s.name_en, s.name]) {
+    if (!text) continue;
+    for (const [id, , , re] of PLATFORMS) if (re.test(text)) return id;
+  }
+  return 'other';
+}
+function platformName(id) {
+  const p = PLATFORMS.find((x) => x[0] === id);
+  if (!p) return lang === 'ar' ? 'أخرى' : 'Other';
+  return lang === 'ar' ? p[1] : p[2];
+}
+function money(m) {
+  const cur = state.config.currency || 'USD';
+  const v = (Number(m) || 0) / 1e6;
+  const abs = Math.abs(v);
+  const digits = abs === 0 ? 2 : abs < 0.01 ? 6 : abs < 1 ? 4 : abs < 10 ? 3 : 2;
+  let [int, frac = ''] = abs.toFixed(digits).split('.');
+  frac = frac.replace(/0+$/, '').padEnd(2, '0');
+  int = int.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const sign = v < 0 ? '-' : '';
+  return cur === 'USD' ? `${sign}$${int}.${frac}` : `${sign}${int}.${frac} ${cur}`;
+}
+const fmtInt = (n) => Number(n || 0).toLocaleString('en-US');
+function fmtDate(ts) {
+  try {
+    return new Date(ts * 1000).toLocaleString(lang === 'ar' ? 'ar-DZ-u-nu-latn' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+  } catch { return new Date(ts * 1000).toISOString().slice(0, 16).replace('T', ' '); }
+}
+const priceFor = (s, q) => Math.ceil(s.rate * q / 1000);
+// Arabic names come from the admin panel; the English version keeps the provider's wording.
+const nameOf = (s) => (lang === 'en' && s.name_en) || s.name;
+const categoryOf = (s) => (lang === 'en' && s.category_en) || s.category;
+const descOf = (s) => (lang === 'en' && 'desc_en' in s ? s.desc_en : s.desc);
+const num = (s) => `<span class="num">${esc(s)}</span>`;
+const flapHtml = (str) => [...String(str)].map((c) => `<span>${esc(c)}</span>`).join('');
+
+async function api(method, path, body) {
+  let res;
+  try {
+    res = await fetch(path, {
+      method,
+      headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      credentials: 'same-origin',
+    });
+  } catch {
+    const e = new Error('network'); e.code = 'network'; throw e;
+  }
+  let data = null;
+  try { data = await res.json(); } catch {}
+  if (!res.ok) {
+    const e = new Error((data && data.message) || 'server');
+    e.code = (data && data.error) || 'server';
+    e.status = res.status;
+    if (e.code === 'auth' && state.me && !path.startsWith('/api/login')) sessionEnded();
+    throw e;
+  }
+  return data;
+}
+function errorText(err, svc) {
+  const code = err && err.code;
+  if (code === 'no_funds') return `${esc(t('not_enough'))} <a href="#/wallet">${esc(t('add_funds'))}</a>`;
+  if (code === 'bad_quantity' && svc) return esc(t('e_bad_quantity', { min: fmtInt(svc.min), max: fmtInt(svc.max) }));
+  const key = 'e_' + code;
+  return esc(I18N[lang][key] ? t(key) : t('e_server'));
+}
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
+}
+
+// ------------------------------------------------------------------
+// Language & site settings
+// ------------------------------------------------------------------
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+  $('#lang-btn').textContent = lang === 'ar' ? 'EN' : 'ع';
+  $('#lang-btn').setAttribute('aria-label', lang === 'ar' ? 'English' : 'العربية');
+  applyConfig();
+}
+function siteName() {
+  const c = state.config;
+  return (lang === 'ar' ? c.siteName : c.siteNameEn) || c.siteName || c.siteNameEn || 'Numo';
+}
+function applyConfig() {
+  const c = state.config;
+  const name = siteName();
+  $('#brand').textContent = name;
+  document.title = `${name} | ${t('title_suffix')}`;
+  $('#footer-copy').textContent = `© ${new Date().getFullYear()} ${name}`;
+  const ann = $('#announce');
+  ann.textContent = c.announcement || '';
+  ann.hidden = !c.announcement;
+  for (const el of [$('#footer-support'), $('#w-support')]) {
+    if (c.supportLink && /^https:\/\//i.test(c.supportLink)) { el.href = c.supportLink; el.hidden = false; }
+    else el.hidden = true;
+  }
+  $('#w-topup').textContent = (lang === 'ar' ? c.topupText : c.topupTextEn) || c.topupText || '';
+}
+
+// ------------------------------------------------------------------
+// Services: filtering & lists
+// ------------------------------------------------------------------
+function prepareServices(list) {
+  state.services = list.map((s) => {
+    const platform = platformOf(s);
+    const p = PLATFORMS.find((x) => x[0] === platform);
+    const hay = normalize([s.name, s.name_en, s.category, s.category_en, p ? p[1] : '', p ? p[2] : '', s.id].join(' '));
+    return { ...s, platform, hay };
+  });
+  state.byId = new Map(state.services.map((s) => [s.id, s]));
+}
+function filterServices(f) {
+  const words = normalize(f.q).split(/\s+/).filter(Boolean).map((w) => [w, ...(SYNONYMS[w] || [])]);
+  return state.services.filter((s) =>
+    (f.platform === 'all' || s.platform === f.platform) && words.every((alts) => alts.some((a) => s.hay.includes(a))));
+}
+function renderChips(el, f) {
+  const counts = {};
+  for (const s of state.services) counts[s.platform] = (counts[s.platform] || 0) + 1;
+  const ids = PLATFORM_ORDER.filter((id) => counts[id]);
+  el.innerHTML = [`<button type="button" class="chip" data-platform="all" aria-pressed="${f.platform === 'all'}">${esc(t('all'))}</button>`]
+    .concat(ids.map((id) => `<button type="button" class="chip" data-platform="${id}" aria-pressed="${f.platform === id}">${esc(platformName(id))}<small>${counts[id]}</small></button>`))
+    .join('');
+}
+function renderServiceList(el, moreBtn, f, selectable) {
+  if (!state.services.length) {
+    el.innerHTML = `<p class="list-empty">${esc(t('no_services'))}</p>`;
+    moreBtn.hidden = true;
+    return;
+  }
+  const list = filterServices(f);
+  if (!list.length) {
+    el.innerHTML = `<p class="list-empty">${esc(t('no_results'))}</p>`;
+    moreBtn.hidden = true;
+    return;
+  }
+  // Keep services of the same category together, in the order categories first appear.
+  const groups = new Map();
+  for (const s of list) {
+    const c = categoryOf(s);
+    if (!groups.has(c)) groups.set(c, []);
+    groups.get(c).push(s);
+  }
+  let html = '';
+  let cat = null;
+  for (const s of [...groups.values()].flat().slice(0, f.limit)) {
+    const c = categoryOf(s);
+    if (c !== cat) { cat = c; html += `<div class="svc-cat" dir="auto">${esc(cat)}</div>`; }
+    const checked = selectable && state.selected && state.selected.id === s.id;
+    html += `<button type="button" class="svc-row" data-service="${s.id}" ${selectable ? `role="radio" aria-checked="${!!checked}"` : ''}>
+      <span class="nm" dir="auto">${esc(nameOf(s))}</span>
+      <span class="meta"><span>${esc(t('limits', { min: fmtInt(s.min), max: fmtInt(s.max) }))}</span>${s.refill ? `<span class="badge">${esc(t('refill_badge'))}</span>` : ''}</span>
+      <span class="pr">${num(money(s.rate))}<small>${esc(t('per_1000'))}</small></span>
+    </button>`;
+  }
+  el.innerHTML = html;
+  moreBtn.hidden = list.length <= f.limit;
+}
+
+// ------------------------------------------------------------------
+// Price board (landing)
+// ------------------------------------------------------------------
+function buildBoard() {
+  clearInterval(boardTimer);
+  const rowsEl = $('#board-rows');
+  const byPlatform = {};
+  for (const s of [...state.services].sort((a, b) => a.rate - b.rate)) (byPlatform[s.platform] ||= []).push(s);
+  const platforms = PLATFORM_ORDER.filter((id) => byPlatform[id] && id !== 'other');
+  const pool = [];
+  for (let i = 0; i < 4; i++) for (const id of platforms) if (byPlatform[id][i]) pool.push(byPlatform[id][i]);
+  if (!pool.length) for (const s of state.services.slice(0, 20)) pool.push(s);
+  if (!pool.length) { rowsEl.innerHTML = `<p class="board-empty">${esc(t('board_empty'))}</p>`; return; }
+  const n = Math.min(5, pool.length);
+  const shown = pool.slice(0, n);
+  let next = n % pool.length;
+  let slot = -1;
+  const row = (s, i, flip) => `<div class="board-row" data-slot="${i}">
+      <span class="board-tag">${esc(platformName(s.platform))}</span>
+      <span class="board-name" dir="auto">${esc(nameOf(s))}</span>
+      <span class="flap${flip ? ' flip' : ''}" aria-label="${esc(money(s.rate))}">${flapHtml(money(s.rate))}</span>
+    </div>`;
+  rowsEl.innerHTML = shown.map((s, i) => row(s, i, false)).join('');
+  if (pool.length <= n || reduceMotion) return;
+  boardTimer = setInterval(() => {
+    if (document.hidden || $('#landing').hidden) return;
+    slot = (slot + 1) % n;
+    let s = pool[next];
+    next = (next + 1) % pool.length;
+    if (shown.includes(s)) { s = pool[next]; next = (next + 1) % pool.length; }
+    if (shown.includes(s)) return;
+    shown[slot] = s;
+    const el = rowsEl.querySelector(`[data-slot="${slot}"]`);
+    if (el) el.outerHTML = row(s, slot, true);
+  }, 3200);
+}
+
+// ------------------------------------------------------------------
+// New order
+// ------------------------------------------------------------------
+function selectService(id, scroll) {
+  const s = state.byId.get(Number(id));
+  if (!s) return;
+  state.selected = s;
+  $$('#ord-list .svc-row').forEach((r) => r.setAttribute('aria-checked', String(Number(r.dataset.service) === s.id)));
+  renderPicked();
+  if (scroll && window.matchMedia('(max-width: 899px)').matches) {
+    $('#order-form').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+}
+function renderPicked() {
+  const s = state.selected;
+  const isComments = s && s.type === 'comments';
+  $('#f-qty').hidden = !!isComments;
+  $('#f-comments').hidden = !isComments;
+  $('#o-err').innerHTML = '';
+  if (!s) {
+    $('#picked').innerHTML = `<p class="select-hint">${esc(t('pick_first'))}</p>`;
+    $('#qty-hint').textContent = '';
+    updateTotal();
+    return;
+  }
+  $('#picked').innerHTML = `
+    <div class="nm" dir="auto">${esc(nameOf(s))}</div>
+    <div class="facts">
+      <span>${esc(platformName(s.platform))}</span>
+      <span>${num(money(s.rate))} ${esc(t('per_1000'))}</span>
+      ${s.refill ? `<span class="badge">${esc(t('refill_badge'))}</span>` : ''}
+    </div>
+    ${descOf(s) ? `<details><summary>${esc(t('details'))}</summary><div class="desc" dir="auto">${esc(descOf(s))}</div></details>` : ''}`;
+  const qty = $('#o-qty');
+  qty.min = s.min;
+  qty.max = s.max;
+  if (!qty.value || Number(qty.value) < s.min || Number(qty.value) > s.max) qty.value = s.min;
+  $('#qty-hint').textContent = t('qty_hint', { min: fmtInt(s.min), max: fmtInt(s.max) });
+  updateTotal();
+}
+function commentLines() {
+  return $('#o-comments').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+}
+function currentQuantity() {
+  const s = state.selected;
+  if (!s) return NaN;
+  if (s.type === 'comments') return commentLines().length;
+  const v = $('#o-qty').value.trim();
+  return /^\d+$/.test(v) ? Number(v) : NaN;
+}
+function updateTotal() {
+  const s = state.selected;
+  const q = currentQuantity();
+  if (s && s.type === 'comments') {
+    $('#comments-hint').textContent = t('comments_hint', { n: fmtInt(q || 0), min: fmtInt(s.min), max: fmtInt(s.max) });
+  }
+  const valid = s && Number.isInteger(q) && q >= s.min && q <= s.max;
+  const el = $('#o-total');
+  const text = valid ? money(priceFor(s, q)) : '—';
+  if (el.dataset.v !== text) {
+    el.dataset.v = text;
+    el.innerHTML = flapHtml(text);
+  }
+}
+async function submitOrder(e) {
+  e.preventDefault();
+  const s = state.selected;
+  const errEl = $('#o-err');
+  errEl.innerHTML = '';
+  $('#o-link').removeAttribute('aria-invalid');
+  if (!s) { errEl.textContent = t('pick_first'); return; }
+  const link = $('#o-link').value.trim();
+  if (!link || /\s/.test(link)) {
+    errEl.textContent = t('e_bad_link');
+    $('#o-link').setAttribute('aria-invalid', 'true');
+    $('#o-link').focus();
+    return;
+  }
+  const q = currentQuantity();
+  if (!Number.isInteger(q) || q < s.min || q > s.max) {
+    errEl.textContent = s.type === 'comments' && !q ? t('e_bad_comments') : t('e_bad_quantity', { min: fmtInt(s.min), max: fmtInt(s.max) });
+    return;
+  }
+  if (state.me && priceFor(s, q) > state.me.balance) {
+    errEl.innerHTML = errorText({ code: 'no_funds' });
+    return;
+  }
+  const body = { service: s.id, link };
+  if (s.type === 'comments') body.comments = commentLines().join('\n');
+  else body.quantity = q;
+  const btn = $('#o-submit');
+  btn.disabled = true;
+  btn.textContent = t('placing');
+  try {
+    const r = await api('POST', '/api/orders', body);
+    state.me.balance = r.balance;
+    updateBalance();
+    const o = r.order;
+    toast(t(o.status === 'failed' ? 'order_failed' : o.status === 'review' ? 'order_review' : 'order_sent', { id: o.id }));
+    if (o.status !== 'failed') {
+      $('#o-link').value = '';
+      $('#o-comments').value = '';
+      updateTotal();
+      location.hash = '#/orders';
+    }
+  } catch (err) {
+    errEl.innerHTML = errorText(err, s);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = t('place_order');
+  }
+}
+
+// ------------------------------------------------------------------
+// Orders, wallet, API
+// ------------------------------------------------------------------
+const STATUS_CLASS = {
+  submitting: 's-active', pending: 's-active', in_progress: 's-active', processing: 's-active',
+  completed: 's-done', partial: 's-part', canceled: 's-bad', failed: 's-bad', review: 's-rev',
+};
+function orderHtml(o) {
+  const done = o.remains !== null && o.remains !== undefined ? Math.max(0, o.quantity - o.remains) : null;
+  const active = ['pending', 'in_progress', 'processing'].includes(o.status);
+  const linkHref = /^https?:\/\//i.test(o.link) ? o.link : null;
+  return `<li>
+    <div class="o-top">
+      <div style="min-width:0">
+        <div class="o-name"><span class="o-id num">#${o.id}</span><span dir="auto">${esc(o.service)}</span></div>
+        ${linkHref ? `<a class="o-link" href="${esc(linkHref)}" target="_blank" rel="noopener noreferrer">${esc(o.link)}</a>` : `<span class="o-link">${esc(o.link)}</span>`}
+      </div>
+      <span class="status ${STATUS_CLASS[o.status] || 's-rev'}">${esc(t('st_' + o.status))}</span>
+    </div>
+    <div class="o-facts">
+      <span>${esc(t('quantity_n', { n: fmtInt(o.quantity) }))}</span>
+      <span>${num(money(o.charge))}</span>
+      ${o.refunded > 0 ? `<span>${esc(t('refunded', { amount: money(o.refunded) }))}</span>` : ''}
+      ${o.start_count !== null && o.start_count !== undefined && o.start_count > 0 ? `<span>${esc(t('start_count', { n: fmtInt(o.start_count) }))}</span>` : ''}
+      <span>${esc(fmtDate(o.created_at))}</span>
+    </div>
+    ${active && done !== null ? `<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${o.quantity}" aria-valuenow="${done}" aria-label="${esc(t('delivered', { done: fmtInt(done), q: fmtInt(o.quantity) }))}"><i style="width:${Math.min(100, Math.round(done / o.quantity * 100))}%"></i></div>` : ''}
+    ${o.can_refill ? `<div class="o-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="refill" data-id="${o.id}">${esc(t('refill'))}</button></div>` : ''}
+  </li>`;
+}
+function renderOrders() {
+  const el = $('#orders-list');
+  el.innerHTML = state.orders.length ? state.orders.map(orderHtml).join('') : `<li class="empty">${esc(t('orders_empty'))}</li>`;
+  $('#orders-more').hidden = state.ordersEnd || state.orders.length < 50;
+}
+async function loadOrders(append) {
+  try {
+    const before = append && state.orders.length ? state.orders[state.orders.length - 1].id : '';
+    const r = await api('GET', '/api/orders' + (before ? `?before=${before}` : ''));
+    if (append) state.orders = state.orders.concat(r.orders);
+    else {
+      // keep older pages that were already loaded
+      const older = state.orders.filter((o) => r.orders.length && o.id < r.orders[r.orders.length - 1].id);
+      state.orders = r.orders.concat(older);
+    }
+    if (append && r.orders.length < 50) state.ordersEnd = true;
+    renderOrders();
+  } catch (err) {
+    if (err.code !== 'auth') $('#orders-list').innerHTML = `<li class="empty">${errorText(err)}</li>`;
+  }
+}
+async function loadWallet() {
+  try {
+    const [me, r] = await Promise.all([api('GET', '/api/me'), api('GET', '/api/transactions')]);
+    state.me = me;
+    updateBalance();
+    const label = (x) => {
+      if (x.type === 'order') return t('tx_order', { id: x.order_id });
+      if (x.type === 'refund') return t('tx_refund', { id: x.order_id });
+      if (x.type === 'deposit') return t('tx_deposit');
+      return t('tx_adjust');
+    };
+    $('#tx-list').innerHTML = r.transactions.length
+      ? r.transactions.map((x) => `<li class="tx-row">
+          <div><span>${esc(label(x))}</span><small>${esc(fmtDate(x.created_at))}${x.note && x.type !== 'order' && x.type !== 'refund' ? ` — <span dir="auto">${esc(x.note)}</span>` : ''}</small></div>
+          <span class="num ${x.amount > 0 ? 'amt-plus' : 'amt-minus'}">${x.amount > 0 ? '+' : ''}${esc(money(x.amount))}</span>
+        </li>`).join('')
+      : `<li class="empty">${esc(t('tx_empty'))}</li>`;
+  } catch (err) {
+    if (err.code !== 'auth') $('#tx-list').innerHTML = `<li class="empty">${errorText(err)}</li>`;
+  }
+}
+function updateBalance() {
+  if (!state.me) return;
+  const text = money(state.me.balance);
+  $('#balance-pill').textContent = text;
+  $('#balance-pill').setAttribute('aria-label', `${t('balance_label')}: ${text}`);
+  $('#w-balance').innerHTML = flapHtml(text);
+}
+function renderApi() {
+  const has = state.me && state.me.hasApiKey;
+  $('#api-key-state').textContent = t(has ? 'api_key_has' : 'api_key_none');
+  $('#api-key-btn').textContent = t(has ? 'api_key_recreate' : 'api_key_create');
+  const endpoint = location.origin + '/api/v2';
+  $('#api-url').textContent = endpoint;
+  const docs = [
+    ['doc_services', 'key=YOUR_KEY&action=services', '[{"service":1,"name":"Instagram Followers","type":"Default","category":"Instagram","rate":"1.2600","min":"50","max":"50000","refill":true,"cancel":false}]'],
+    ['doc_add', 'key=YOUR_KEY&action=add&service=1&link=https://instagram.com/name&quantity=1000', '{"order":23501}'],
+    ['doc_status', 'key=YOUR_KEY&action=status&order=23501', '{"charge":"1.26000","start_count":"3572","status":"In progress","remains":"157","currency":"USD"}'],
+    ['doc_balance', 'key=YOUR_KEY&action=balance', '{"balance":"100.8429","currency":"USD"}'],
+    ['doc_refill', 'key=YOUR_KEY&action=refill&order=23501', '{"refill":"23501"}'],
+  ];
+  $('#api-docs').innerHTML = docs.map(([k, req, res]) => `<div class="api-doc">
+      <h3>${esc(t(k))}</h3>${t(k + '_d') ? `<p>${esc(t(k + '_d'))}</p>` : ''}
+      <pre><code>${esc(req)}</code></pre><pre><code>${esc(res)}</code></pre>
+    </div>`).join('');
+}
+
+// ------------------------------------------------------------------
+// Auth
+// ------------------------------------------------------------------
+function openAuth(mode, notice) {
+  state.authMode = mode;
+  $('#tab-login').setAttribute('aria-selected', String(mode === 'login'));
+  $('#tab-register').setAttribute('aria-selected', String(mode === 'register'));
+  $('#a-submit').textContent = t(mode === 'login' ? 'login_btn' : 'register_btn');
+  $('#a-pass').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+  $('#a-pass-hint').hidden = mode === 'login';
+  $('#auth-title').textContent = t(mode === 'login' ? 'auth_login' : 'auth_register');
+  $('#a-err').textContent = '';
+  $('#auth-notice').textContent = notice || '';
+  $('#auth-notice').hidden = !notice;
+  const d = $('#auth');
+  if (!d.open) d.showModal();
+  $('#a-email').focus();
+}
+async function submitAuth(e) {
+  e.preventDefault();
+  const email = $('#a-email').value.trim();
+  const password = $('#a-pass').value;
+  const err = $('#a-err');
+  err.textContent = '';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = t('e_bad_email'); return; }
+  if (password.length < 8) { err.textContent = t(state.authMode === 'login' ? 'e_bad_login' : 'e_weak_password'); return; }
+  const btn = $('#a-submit');
+  btn.disabled = true;
+  btn.textContent = t('wait');
+  try {
+    await api('POST', state.authMode === 'login' ? '/api/login' : '/api/register', { email, password });
+    state.me = await api('GET', '/api/me');
+    $('#auth').close();
+    $('#a-pass').value = '';
+    const pending = state.pendingService;
+    state.pendingService = null;
+    location.hash = '#/order';
+    route();
+    if (pending) selectService(pending, true);
+  } catch (ex) {
+    err.innerHTML = errorText(ex);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = t(state.authMode === 'login' ? 'login_btn' : 'register_btn');
+  }
+}
+function sessionEnded() {
+  state.me = null;
+  route();
+  openAuth('login', t('e_auth'));
+}
+
+// ------------------------------------------------------------------
+// Routing between landing and app views
+// ------------------------------------------------------------------
+const APP_VIEWS = ['order', 'orders', 'wallet', 'api'];
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const loggedIn = !!state.me;
+  $('#landing').hidden = loggedIn;
+  $('#app').hidden = !loggedIn;
+  $('#login-btn').hidden = loggedIn;
+  $('#logout-btn').hidden = !loggedIn;
+  $('#balance-pill').hidden = !loggedIn;
+  clearInterval(ordersTimer);
+  if (!loggedIn) {
+    state.view = null;
+    if (APP_VIEWS.includes(h)) openAuth('login');
+    return;
+  }
+  updateBalance();
+  const view = APP_VIEWS.includes(h) ? h : 'order';
+  state.view = view;
+  for (const v of APP_VIEWS) $('#v-' + v).hidden = v !== view;
+  $$('.tabbar a').forEach((a) => {
+    if (a.dataset.tab === view) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  if (view === 'order') {
+    renderChips($('#ord-chips'), state.ord);
+    renderServiceList($('#ord-list'), $('#ord-more'), state.ord, true);
+    renderPicked();
+  } else if (view === 'orders') {
+    renderOrders();
+    loadOrders(false);
+    ordersTimer = setInterval(() => { if (!document.hidden) loadOrders(false); }, 20000);
+  } else if (view === 'wallet') {
+    updateBalance();
+    loadWallet();
+  } else if (view === 'api') {
+    renderApi();
+  }
+  window.scrollTo(0, 0);
+}
+
+// ------------------------------------------------------------------
+// Events
+// ------------------------------------------------------------------
+function debounce(fn, ms) { let id; return (...a) => { clearTimeout(id); id = setTimeout(() => fn(...a), ms); }; }
+
+document.addEventListener('click', async (e) => {
+  const chip = e.target.closest('.chip[data-platform]');
+  if (chip) {
+    const isPub = chip.parentElement.id === 'pub-chips';
+    const f = isPub ? state.pub : state.ord;
+    f.platform = chip.dataset.platform;
+    f.limit = isPub ? 30 : 60;
+    renderChips(chip.parentElement, f);
+    if (isPub) renderServiceList($('#pub-list'), $('#pub-more'), f, false);
+    else renderServiceList($('#ord-list'), $('#ord-more'), f, true);
+    return;
+  }
+  const row = e.target.closest('.svc-row[data-service]');
+  if (row) {
+    if (row.closest('#ord-list')) { selectService(row.dataset.service, true); return; }
+    if (state.me) { location.hash = '#/order'; setTimeout(() => selectService(row.dataset.service, true), 0); }
+    else { state.pendingService = Number(row.dataset.service); openAuth('register'); }
+    return;
+  }
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === 'lang') {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    try { localStorage.setItem('lang', lang); } catch {}
+    applyLang();
+    buildBoard();
+    renderChips($('#pub-chips'), state.pub);
+    renderServiceList($('#pub-list'), $('#pub-more'), state.pub, false);
+    if (state.me) route();
+  } else if (action === 'open-login') openAuth('login');
+  else if (action === 'open-register') openAuth('register');
+  else if (action === 'auth-tab') openAuth(el.dataset.mode);
+  else if (action === 'close-auth') $('#auth').close();
+  else if (action === 'logout') {
+    try { await api('POST', '/api/logout', {}); } catch {}
+    state.me = null;
+    state.orders = [];
+    location.hash = '#/';
+    route();
+  } else if (action === 'refill') {
+    el.disabled = true;
+    try {
+      await api('POST', `/api/orders/${el.dataset.id}/refill`, {});
+      toast(t('refill_sent', { id: el.dataset.id }));
+      loadOrders(false);
+    } catch (err) {
+      toast(stripTags(errorText(err)));
+      el.disabled = false;
+    }
+  } else if (action === 'create-key') {
+    if (state.me.hasApiKey && !confirm(t('api_key_confirm'))) return;
+    el.disabled = true;
+    try {
+      const r = await api('POST', '/api/me/apikey', {});
+      state.me.hasApiKey = true;
+      $('#api-key-value').textContent = r.apiKey;
+      $('#api-key-new').hidden = false;
+      $('#copy-key').textContent = t('copy');
+      renderApi();
+    } catch (err) {
+      toast(stripTags(errorText(err)));
+    } finally {
+      el.disabled = false;
+    }
+  } else if (action === 'copy-key') {
+    const key = $('#api-key-value').textContent;
+    try { await navigator.clipboard.writeText(key); } catch {
+      const r = document.createRange(); r.selectNodeContents($('#api-key-value'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { document.execCommand('copy'); } catch {}
+    }
+    el.textContent = t('copied');
+  }
+});
+function stripTags(html) { const d = document.createElement('div'); d.innerHTML = html; return d.textContent; }
+
+$('#pub-search').addEventListener('input', debounce((e) => {
+  state.pub.q = e.target.value; state.pub.limit = 30;
+  renderServiceList($('#pub-list'), $('#pub-more'), state.pub, false);
+}, 120));
+$('#ord-search').addEventListener('input', debounce((e) => {
+  state.ord.q = e.target.value; state.ord.limit = 60;
+  renderServiceList($('#ord-list'), $('#ord-more'), state.ord, true);
+}, 120));
+$('#pub-more').addEventListener('click', () => { state.pub.limit += 30; renderServiceList($('#pub-list'), $('#pub-more'), state.pub, false); });
+$('#ord-more').addEventListener('click', () => { state.ord.limit += 60; renderServiceList($('#ord-list'), $('#ord-more'), state.ord, true); });
+$('#orders-more').addEventListener('click', () => loadOrders(true));
+$('#o-qty').addEventListener('input', updateTotal);
+$('#o-comments').addEventListener('input', updateTotal);
+$('#order-form').addEventListener('submit', submitOrder);
+$('#pw-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = $('#pw-err');
+  err.textContent = '';
+  const current = $('#pw-current').value;
+  const next = $('#pw-next').value;
+  if (!current) { err.textContent = t('e_wrong_password'); return; }
+  if (next.length < 8) { err.textContent = t('e_weak_password'); return; }
+  try {
+    await api('POST', '/api/me/password', { current, next });
+    $('#pw-current').value = '';
+    $('#pw-next').value = '';
+    toast(t('pw_saved'));
+  } catch (ex) {
+    err.innerHTML = errorText(ex);
+  }
+});
+$('#auth-form').addEventListener('submit', submitAuth);
+$('#auth').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+window.addEventListener('hashchange', route);
+
+// ------------------------------------------------------------------
+// Start
+// ------------------------------------------------------------------
+(async function boot() {
+  applyLang();
+  const [config, services, me] = await Promise.all([
+    api('GET', '/api/config').catch(() => ({})),
+    api('GET', '/api/services').catch(() => []),
+    api('GET', '/api/me').catch(() => null),
+  ]);
+  state.config = config || {};
+  prepareServices(Array.isArray(services) ? services : []);
+  state.me = me;
+  applyLang();
+  buildBoard();
+  renderChips($('#pub-chips'), state.pub);
+  renderServiceList($('#pub-list'), $('#pub-more'), state.pub, false);
+  route();
+})();
+})();
+</script>
+</body>
+</html>

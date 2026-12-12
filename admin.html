@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم</title>
+<meta name="theme-color" content="#0F3D2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5B133'/%3E%3Cpath d='M8 21l5-6 4 3 7-8' stroke='%230F3D2E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --board: #0F3D2E; --board-deep: #0A2C21; --board-text: #E6F0EA; --board-muted: #9FC3B0;
+  --amber: #F5B133; --amber-ink: #3A2600;
+  --paper: #F2F4EF; --surface: #FFFFFF; --ink: #18211C; --ink-2: #4E5A54; --line: #D5DBD2;
+  --moss: #2F6B4F; --danger: #B3261E; --warn-bg: #FFF0CC; --warn: #6E4300; --sel: #FFF4DA;
+  --st-active-bg: #FFF0CC; --st-active: #6E4300; --st-done-bg: #DCEDE2; --st-done: #1D5539;
+  --st-part-bg: #E2EAF6; --st-part: #23467A; --st-bad-bg: #F7E0DE; --st-bad: #8A1C17;
+  --st-rev-bg: #ECECEC; --st-rev: #3F3F3F;
+  --r: 10px; --r-lg: 14px;
+  --font-ui: "Readex Pro", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Reem Kufi", "Readex Pro", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111814; --surface: #18211C; --ink: #E6ECE8; --ink-2: #A5B3AB; --line: #2B3731;
+    --moss: #86C9A6; --danger: #F2867E; --warn-bg: #3A2C0E; --warn: #F7CE7A; --sel: #2C2614;
+    --st-active-bg: #3A2C0E; --st-active: #F7CE7A; --st-done-bg: #173325; --st-done: #96D7B3;
+    --st-part-bg: #1B2A40; --st-part: #A9C4EE; --st-bad-bg: #3A1A18; --st-bad: #F3A39C;
+    --st-rev-bg: #2A2A2A; --st-rev: #D0D0D0;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.65 var(--font-ui); }
+[hidden] { display: none !important; }
+a { color: var(--moss); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--board); color: var(--board-text); }
+.topbar .wrap { display: flex; align-items: center; gap: 10px; min-height: 56px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--amber); text-decoration: none; }
+.brand small { font-family: var(--font-ui); font-size: 13px; font-weight: 400; color: var(--board-muted); margin-inline-start: 8px; }
+.spacer { flex: 1; }
+.topbar .link { color: var(--board-text); font-size: 14px; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--line); background: var(--surface); scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs .wrap { display: flex; gap: 2px; }
+.tabs button { flex: none; min-height: 48px; padding: 0 16px; border: 0; background: none; color: var(--ink-2); font-weight: 600; }
+.tabs button[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--amber); }
+.tabs .count { display: inline-block; min-width: 20px; padding: 0 6px; margin-inline-start: 6px; border-radius: 99px; background: var(--danger); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+main.wrap { padding-top: 20px; padding-bottom: 60px; }
+.page-title { font-family: var(--font-display); font-weight: 700; font-size: 24px; margin-bottom: 14px; }
+h2 { font-size: 17px; margin: 26px 0 10px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 0 16px; border-radius: var(--r); border: 1px solid transparent; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.btn-sm { min-height: 34px; padding: 0 12px; font-size: 13px; }
+.btn-primary { background: var(--amber); color: var(--amber-ink); }
+.btn-dark { background: var(--board); color: #fff; }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+.input, select.input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+textarea.input { min-height: 96px; resize: vertical; }
+.field { display: grid; gap: 5px; margin-bottom: 14px; }
+.field label { font-weight: 600; font-size: 14px; }
+.hint { font-size: 13px; color: var(--ink-2); }
+.err { color: var(--danger); font-size: 14px; }
+.filters { display: grid; gap: 8px; grid-template-columns: 1fr; margin-bottom: 12px; }
+@media (min-width: 760px) { .filters { grid-template-columns: 2fr 1.4fr 1fr; } }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; }
+.alert { padding: 12px 14px; border-radius: var(--r); background: var(--warn-bg); color: var(--warn); margin-bottom: 14px; font-size: 14px; }
+.alert.bad { background: var(--st-bad-bg); color: var(--st-bad); }
+.alert strong { font-weight: 600; }
+
+/* stats as a ledger, not cards */
+.ledger { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.ledger > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 16px; border-top: 1px solid var(--line); }
+.ledger > div:first-child { border-top: 0; }
+.ledger dt { color: var(--ink-2); }
+.ledger dd { margin: 0; font-weight: 600; text-align: end; }
+.ledger dd small { display: block; font-weight: 400; color: var(--ink-2); font-size: 13px; }
+.hero-stat { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: var(--board); color: var(--board-text); border-radius: var(--r-lg); padding: 16px; margin-bottom: 12px; }
+.hero-stat .big { font-family: var(--font-display); font-size: 30px; color: var(--amber); }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.list > li { padding: 14px 16px; border-top: 1px solid var(--line); }
+.list > li:first-child { border-top: 0; }
+.list .empty { color: var(--ink-2); }
+.li-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.li-title { font-weight: 600; overflow-wrap: anywhere; }
+.li-sub { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+.facts b { color: var(--ink); font-weight: 600; }
+.status { flex: none; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+.s-active { background: var(--st-active-bg); color: var(--st-active); }
+.s-done { background: var(--st-done-bg); color: var(--st-done); }
+.s-part { background: var(--st-part-bg); color: var(--st-part); }
+.s-bad { background: var(--st-bad-bg); color: var(--st-bad); }
+.s-rev { background: var(--st-rev-bg); color: var(--st-rev); }
+.error-line { margin-top: 6px; font-size: 13px; color: var(--danger); overflow-wrap: anywhere; direction: ltr; text-align: start; }
+
+.svc { display: grid; gap: 10px; }
+.svc-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.svc-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; }
+@media (max-width: 560px) { .svc-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.svc-controls .cell { display: grid; gap: 2px; font-size: 12px; color: var(--ink-2); }
+.svc-controls .cell b { font-size: 15px; color: var(--ink); font-weight: 600; }
+.svc-controls input { min-height: 38px; padding: 4px 10px; }
+.svc.off .li-title { color: var(--ink-2); }
+.switch { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.switch input { width: 20px; height: 20px; accent-color: var(--moss); }
+.tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--st-rev-bg); color: var(--st-rev); margin-inline-start: 6px; }
+.bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px; color: var(--ink-2); }
+.pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; font-size: 14px; }
+
+.login { max-width: 380px; margin: 12vh auto 0; }
+.login .page-title { text-align: center; }
+.check { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; margin-bottom: 14px; }
+.check input { width: 20px; height: 20px; accent-color: var(--moss); }
+.grid-2 { display: grid; gap: 0 16px; }
+@media (min-width: 760px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.info { font-size: 13px; color: var(--ink-2); display: grid; gap: 4px; }
+.info code { direction: ltr; unicode-bidi: isolate; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 24px; z-index: 50; width: max-content; max-width: calc(100% - 32px); background: var(--board); color: var(--board-text); padding: 12px 16px; border-radius: var(--r); font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.2); }
+.toast.bad { background: var(--danger); color: #fff; }
+.tool { margin-bottom: 14px; }
+.tool > summary { cursor: pointer; font-weight: 600; min-height: 28px; }
+.tool[open] > summary { margin-bottom: 10px; }
+.tool textarea { margin: 8px 0 10px; }
+.example { white-space: pre-wrap; margin: 8px 0 0; padding: 10px 12px; border-radius: var(--r); background: var(--sel); font: 13px/1.7 var(--font-ui); overflow-wrap: anywhere; }
+.svc-edit { border-top: 1px dashed var(--line); padding-top: 12px; }
+.svc-edit textarea { min-height: 80px; }
+.orig { margin: -4px 0 12px; font-size: 13px; color: var(--ink-2); }
+.orig summary { cursor: pointer; color: var(--moss); }
+.orig div { white-space: pre-line; margin-top: 6px; overflow-wrap: anywhere; }
+.secret { margin-top: 8px; padding: 10px 12px; border-radius: var(--r); background: var(--sel); direction: ltr; font-family: ui-monospace, Menlo, Consolas, monospace; word-break: break-all; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/admin" id="brand">لوحة التحكم<small id="brand-site"></small></a>
+    <span class="spacer"></span>
+    <a class="link" href="/" target="_blank" rel="noopener">فتح المتجر</a>
+    <button class="btn btn-sm btn-ghost" id="logout" type="button" hidden style="color:var(--board-text);border-color:rgba(255,255,255,.25)">خروج</button>
+  </div>
+</header>
+
+<!-- login -->
+<section class="wrap" id="login-view" hidden>
+  <form class="login panel" id="login-form">
+    <h1 class="page-title">دخول المدير</h1>
+    <div class="field">
+      <label for="l-pass">كلمة مرور المدير</label>
+      <input class="input" id="l-pass" type="password" dir="ltr" autocomplete="current-password" required>
+      <span class="hint">هي قيمة ADMIN_PASSWORD التي وضعتها في إعدادات الاستضافة.</span>
+    </div>
+    <p class="err" id="l-err" role="alert"></p>
+    <button class="btn btn-primary" style="width:100%" type="submit">دخول</button>
+  </form>
+</section>
+
+<!-- app -->
+<div id="app-view" hidden>
+  <nav class="tabs" aria-label="الأقسام">
+    <div class="wrap" role="tablist">
+      <button type="button" role="tab" data-tab="home">الرئيسية</button>
+      <button type="button" role="tab" data-tab="orders">الطلبات<span class="count" id="review-count" hidden></span></button>
+      <button type="button" role="tab" data-tab="users">العملاء</button>
+      <button type="button" role="tab" data-tab="services">الخدمات والأسعار</button>
+      <button type="button" role="tab" data-tab="settings">الإعدادات</button>
+    </div>
+  </nav>
+  <main class="wrap">
+    <!-- home -->
+    <section id="t-home" hidden>
+      <div id="setup-alerts"></div>
+      <div class="hero-stat">
+        <div><div>رصيدك عند المزوّد</div><div class="hint" style="color:var(--board-muted)" id="prov-note"></div></div>
+        <div class="big num" id="prov-balance">—</div>
+      </div>
+      <dl class="ledger" id="stats"></dl>
+      <div class="quick">
+        <button class="btn btn-dark" type="button" data-action="sync">تحديث الخدمات والأسعار الآن</button>
+        <a class="btn btn-ghost" href="/api/admin/backup">تنزيل نسخة احتياطية</a>
+      </div>
+      <p class="hint" style="margin-top:8px" id="last-sync"></p>
+    </section>
+
+    <!-- orders -->
+    <section id="t-orders" hidden>
+      <h1 class="page-title">الطلبات</h1>
+      <div class="filters">
+        <input class="input" id="o-q" type="search" placeholder="رقم الطلب، رقم المزوّد، الرابط أو البريد">
+        <select class="input" id="o-status">
+          <option value="">كل الحالات</option>
+          <option value="review">تحتاج مراجعة</option>
+          <option value="active">قيد التنفيذ</option>
+          <option value="completed">مكتملة</option>
+          <option value="partial">مكتملة جزئيًا</option>
+          <option value="canceled">ملغاة</option>
+          <option value="failed">لم تُنفّذ</option>
+        </select>
+        <button class="btn btn-ghost" type="button" data-action="orders-reload">تحديث</button>
+      </div>
+      <p class="hint" id="o-summary" style="margin-bottom:8px"></p>
+      <ul class="list" id="o-list"></ul>
+      <div class="pager" id="o-pager"></div>
+    </section>
+
+    <!-- users -->
+    <section id="t-users" hidden>
+      <h1 class="page-title">العملاء</h1>
+      <div class="filters">
+        <input class="input" id="u-q" type="search" placeholder="ابحث بالبريد أو رقم العميل">
+      </div>
+      <p class="hint" id="u-summary" style="margin-bottom:8px"></p>
+      <ul class="list" id="u-list"></ul>
+      <div class="pager" id="u-pager"></div>
+    </section>
+
+    <!-- services -->
+    <section id="t-services" hidden>
+      <h1 class="page-title">الخدمات والأسعار</h1>
+      <p class="hint" style="margin-bottom:12px" id="s-explain"></p>
+      <details class="panel tool" id="import-box">
+        <summary>اختيار الخدمات وتعريبها دفعة واحدة</summary>
+        <p class="hint">اكتب كل خدمة في سطر بهذا الترتيب: <b>رقم الخدمة عند المزوّد | الاسم | الفئة | الوصف</b>. الرقم وحده يكفي لعرض الخدمة، والباقي اختياري. مثلًا:</p>
+        <pre class="example">1234 | لايكات انستغرام سريعة | انستغرام - لايكات | تبدأ خلال دقائق، بدون تعويض
+5678 | متابعين انستغرام مع تعويض 30 يومًا | انستغرام - متابعين</pre>
+        <p class="hint" style="margin-top:6px">لبدء سطر جديد داخل الوصف اكتب <code dir="ltr">\n</code>.</p>
+        <textarea class="input" id="imp-text" dir="auto" rows="7" placeholder="1234 | الاسم | الفئة | الوصف"></textarea>
+        <label class="check"><input type="checkbox" id="imp-hide"> أوقف كل الخدمات غير الموجودة في هذه القائمة</label>
+        <div class="err" id="imp-err" role="alert"></div>
+        <button class="btn btn-primary" type="button" data-action="import">طبّق القائمة</button>
+      </details>
+      <div class="filters">
+        <input class="input" id="s-q" type="search" placeholder="ابحث بالاسم أو الفئة أو رقم المزوّد">
+        <select class="input" id="s-cat"><option value="">كل الفئات</option></select>
+        <select class="input" id="s-state">
+          <option value="">المعروضة والموقوفة</option>
+          <option value="on">المعروضة فقط</option>
+          <option value="off">الموقوفة فقط</option>
+        </select>
+      </div>
+      <div class="bulk">
+        <span id="s-count"></span>
+        <button class="btn btn-sm btn-ghost" type="button" data-action="bulk-on">اعرض كل النتائج</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-action="bulk-off">أوقف كل النتائج</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-action="bulk-margin">نسبة ربح لكل النتائج</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-action="bulk-category">فئة لكل النتائج</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-action="export">انسخ النتائج كقائمة</button>
+      </div>
+      <div class="panel tool" id="export-box" hidden>
+        <p class="hint" id="exp-note"></p>
+        <textarea class="input" id="exp-text" dir="ltr" rows="7" readonly></textarea>
+        <div class="row-actions">
+          <button class="btn btn-sm btn-primary" type="button" data-action="copy-export">نسخ</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-action="close-export">إغلاق</button>
+        </div>
+      </div>
+      <datalist id="cat-list"></datalist>
+      <ul class="list" id="s-list"></ul>
+      <div class="pager" id="s-pager"></div>
+    </section>
+
+    <!-- settings -->
+    <section id="t-settings" hidden>
+      <h1 class="page-title">الإعدادات</h1>
+      <form class="panel" id="settings-form">
+        <div class="grid-2">
+          <div class="field"><label for="st-site_name">اسم المتجر بالعربية</label><input class="input" id="st-site_name" maxlength="60"></div>
+          <div class="field"><label for="st-site_name_en">اسم المتجر بالإنجليزية</label><input class="input" id="st-site_name_en" dir="ltr" maxlength="60"></div>
+          <div class="field">
+            <label for="st-default_margin">نسبة الربح الافتراضية %</label>
+            <input class="input" id="st-default_margin" type="number" min="0" max="1000" step="0.1" dir="ltr">
+            <span class="hint">تُضاف على سعر المزوّد. 40 تعني: خدمة تكلفك 1$ تُباع بـ 1.40$.</span>
+          </div>
+          <div class="field">
+            <label for="st-low_balance_alert">تنبيه عندما ينخفض رصيدك عند المزوّد عن</label>
+            <input class="input" id="st-low_balance_alert" type="number" min="0" step="1" dir="ltr">
+            <span class="hint">يصلك التنبيه على تيليجرام إن فعّلته. 0 يوقف التنبيه.</span>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="st-auto_enable_new"> اعرض الخدمات الجديدة من المزوّد تلقائيًا</label>
+        <p class="hint" style="margin:-8px 0 14px">اتركه غير مفعّل إن كنت تختار خدماتك بنفسك، حتى لا تظهر للعملاء خدمات جديدة لم تراجعها.</p>
+        <div class="field">
+          <label for="st-support_link">رابط الدعم (تيليجرام أو واتساب)</label>
+          <input class="input" id="st-support_link" dir="ltr" placeholder="https://t.me/username">
+          <span class="hint">يظهر للعملاء في صفحة المحفظة وأسفل الموقع. يجب أن يبدأ بـ https://</span>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="st-topup_text">تعليمات شحن الرصيد بالعربية</label><textarea class="input" id="st-topup_text"></textarea></div>
+          <div class="field"><label for="st-topup_text_en">تعليمات شحن الرصيد بالإنجليزية</label><textarea class="input" id="st-topup_text_en" dir="ltr"></textarea></div>
+        </div>
+        <div class="field">
+          <label for="st-announcement">شريط إعلان أعلى الموقع</label>
+          <input class="input" id="st-announcement" maxlength="500" placeholder="اتركه فارغًا لإخفائه">
+        </div>
+        <p class="err" id="st-err" role="alert"></p>
+        <button class="btn btn-primary" type="submit">حفظ الإعدادات</button>
+      </form>
+      <h2>معلومات التشغيل</h2>
+      <div class="panel info" id="run-info"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let currency = 'USD';
+let toastTimer = null;
+const state = { tab: 'home', oPage: 1, uPage: 1, sPage: 1, defaultMargin: 40, sTotal: 0 };
+
+const STATUS = {
+  submitting: ['قيد الإرسال', 's-active'], pending: ['قيد الانتظار', 's-active'], in_progress: ['قيد التنفيذ', 's-active'],
+  processing: ['قيد المعالجة', 's-active'], completed: ['مكتمل', 's-done'], partial: ['مكتمل جزئيًا', 's-part'],
+  canceled: ['ملغى', 's-bad'], failed: ['لم يُنفّذ', 's-bad'], review: ['يحتاج مراجعة', 's-rev'],
+};
+
+function money(m) {
+  const v = (Number(m) || 0) / 1e6;
+  const abs = Math.abs(v);
+  const digits = abs === 0 ? 2 : abs < 0.01 ? 6 : abs < 1 ? 4 : 2;
+  let [int, frac = ''] = abs.toFixed(digits).split('.');
+  frac = frac.replace(/0+$/, '').padEnd(2, '0');
+  int = int.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const sign = v < 0 ? '-' : '';
+  return currency === 'USD' ? `${sign}$${int}.${frac}` : `${sign}${int}.${frac} ${currency}`;
+}
+const num = (s) => `<span class="num">${esc(s)}</span>`;
+const fmtInt = (n) => Number(n || 0).toLocaleString('en-US');
+const fmtDate = (ts) => ts ? new Date(ts * 1000).toLocaleString('ar-DZ-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+function toast(msg, bad) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast' + (bad ? ' bad' : '');
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 4500);
+}
+
+async function api(method, path, body) {
+  let res;
+  try {
+    res = await fetch(path, {
+      method,
+      headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      credentials: 'same-origin',
+    });
+  } catch {
+    throw Object.assign(new Error('لا يوجد اتصال بالخادم.'), { code: 'network' });
+  }
+  let data = null;
+  try { data = await res.json(); } catch {}
+  if (!res.ok) {
+    const e = new Error((data && data.message) || 'Server error');
+    e.code = (data && data.error) || 'server';
+    if (e.code === 'auth' && !path.endsWith('/login')) showLogin();
+    throw e;
+  }
+  return data;
+}
+
+// ---------------- login ----------------
+function showLogin() {
+  $('#login-view').hidden = false;
+  $('#app-view').hidden = true;
+  $('#logout').hidden = true;
+  setTimeout(() => $('#l-pass').focus(), 0);
+}
+function showApp() {
+  $('#login-view').hidden = true;
+  $('#app-view').hidden = false;
+  $('#logout').hidden = false;
+  openTab(location.hash.slice(1) || 'home');
+}
+$('#login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('#l-err').textContent = '';
+  try {
+    await api('POST', '/api/admin/login', { password: $('#l-pass').value });
+    $('#l-pass').value = '';
+    showApp();
+  } catch (err) {
+    $('#l-err').textContent = err.code === 'bad_login' ? 'كلمة المرور غير صحيحة.'
+      : err.code === 'rate' ? 'محاولات كثيرة. انتظر 15 دقيقة ثم أعد المحاولة.'
+      : err.code === 'admin_disabled' ? 'لوحة التحكم غير مفعّلة: ضع ADMIN_PASSWORD (10 أحرف على الأقل) في إعدادات الاستضافة ثم أعد التشغيل.'
+      : err.message;
+  }
+});
+$('#logout').addEventListener('click', async () => {
+  try { await api('POST', '/api/admin/logout', {}); } catch {}
+  showLogin();
+});
+
+// ---------------- tabs ----------------
+const TABS = ['home', 'orders', 'users', 'services', 'settings'];
+function openTab(tab) {
+  if (!TABS.includes(tab)) tab = 'home';
+  state.tab = tab;
+  history.replaceState(null, '', '#' + tab);
+  for (const t of TABS) $('#t-' + t).hidden = t !== tab;
+  $$('.tabs [data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  if (tab === 'home') loadHome();
+  if (tab === 'orders') loadOrders();
+  if (tab === 'users') loadUsers();
+  if (tab === 'services') loadServices();
+  if (tab === 'settings') loadSettings();
+}
+$$('.tabs [data-tab]').forEach((b) => b.addEventListener('click', () => openTab(b.dataset.tab)));
+
+// ---------------- home ----------------
+async function loadHome() {
+  let s;
+  try { s = await api('GET', '/api/admin/stats'); } catch (e) { if (e.code !== 'auth') toast(e.message, true); return; }
+  currency = s.currency || 'USD';
+  const p = s.provider || {};
+  const alerts = [];
+  if (!s.providerConfigured) alerts.push(['bad', '<strong>المزوّد غير مربوط.</strong> أضف PROVIDER_API_URL وPROVIDER_API_KEY في إعدادات الاستضافة ثم أعد التشغيل.']);
+  else if (p.error) alerts.push(['bad', `<strong>تعذّر الاتصال بالمزوّد:</strong> <span dir="ltr">${esc(p.error)}</span>`]);
+  if (s.statusCounts.review) alerts.push(['', `<strong>${s.statusCounts.review} طلب يحتاج مراجعتك.</strong> <a href="#orders" data-review-link>افتحها</a>`]);
+  if (s.noVolume) alerts.push(['bad', '<strong>لا يوجد Volume مربوط.</strong> حسابات العملاء وأرصدتهم وإعداداتك وأسماء الخدمات تُمسح مع كل تحديث. أضف Volume بمسار <span dir="ltr">/data</span> من صفحة المشروع في Railway قبل أي شيء آخر.']);
+  if (s.providerConfigured && !s.services.total) alerts.push(['', 'لا توجد خدمات بعد. اضغط «تحديث الخدمات والأسعار الآن».']);
+  else if (s.services.total && !s.services.onSale) alerts.push(['', 'كل الخدمات موقوفة، فلا يرى العملاء أي خدمة. افتح «الخدمات والأسعار» واختر ما تريد عرضه.']);
+  if (!s.telegramConfigured) alerts.push(['', 'تنبيهات تيليجرام غير مفعّلة (اختياري): أضف TELEGRAM_BOT_TOKEN وTELEGRAM_CHAT_ID لتصلك تنبيهات انخفاض الرصيد والطلبات المعلّقة.']);
+  $('#setup-alerts').innerHTML = alerts.map(([cls, html]) => `<div class="alert ${cls}">${html}</div>`).join('');
+  const reviewLink = $('[data-review-link]');
+  if (reviewLink) reviewLink.addEventListener('click', (e) => { e.preventDefault(); $('#o-status').value = 'review'; openTab('orders'); });
+
+  $('#prov-balance').textContent = p.balance !== undefined ? money(Math.round(p.balance * 1e6)) : '—';
+  $('#prov-note').textContent = p.balance !== undefined ? `آخر فحص ${fmtDate(p.at)}` : '';
+  const active = ['submitting', 'pending', 'in_progress', 'processing'].reduce((a, k) => a + (s.statusCounts[k] || 0), 0);
+  const rows = [
+    ['مبيعات آخر 24 ساعة', `${num(money(s.last24h.sales))}<small>${fmtInt(s.last24h.orders)} طلب</small>`],
+    ['الربح من الطلبات المكتملة', `${num(money(s.completed.profit))}<small>إيراد ${num(money(s.completed.revenue))} ناقص تكلفة ${num(money(s.completed.cost))}</small>`],
+    ['طلبات قيد التنفيذ', num(fmtInt(active))],
+    ['طلبات تحتاج مراجعة', num(fmtInt(s.statusCounts.review || 0))],
+    ['العملاء', num(fmtInt(s.users))],
+    ['مجموع أرصدة العملاء', `${num(money(s.customerBalances))}<small>مال للعملاء لم يُصرف بعد، أبقِ رصيدك عند المزوّد أعلى منه</small>`],
+    ['الخدمات المعروضة', `${num(fmtInt(s.services.onSale))}<small>من ${fmtInt(s.services.total)} خدمة عند المزوّد</small>`],
+  ];
+  $('#stats').innerHTML = rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('');
+  $('#last-sync').textContent = s.lastSync ? `آخر تحديث للخدمات: ${fmtDate(s.lastSync)}` : 'لم تُحدَّث الخدمات بعد.';
+  const rc = $('#review-count');
+  rc.textContent = s.statusCounts.review || '';
+  rc.hidden = !s.statusCounts.review;
+}
+
+// ---------------- orders ----------------
+async function loadOrders(page) {
+  if (page) state.oPage = page;
+  const qs = new URLSearchParams({ page: state.oPage, status: $('#o-status').value, q: $('#o-q').value.trim() });
+  let r;
+  try { r = await api('GET', '/api/admin/orders?' + qs); } catch (e) { if (e.code !== 'auth') toast(e.message, true); return; }
+  $('#o-summary').textContent = `${fmtInt(r.total)} طلب`;
+  $('#o-list').innerHTML = r.orders.length ? r.orders.map(orderRow).join('') : '<li class="empty">لا توجد طلبات بهذا البحث.</li>';
+  pager($('#o-pager'), r.page, r.pages, loadOrders);
+}
+function orderRow(o) {
+  const [label, cls] = STATUS[o.status] || [o.status, 's-rev'];
+  const profit = ['completed', 'partial'].includes(o.status) ? o.charge - o.refunded - o.cost : null;
+  const link = /^https?:\/\//i.test(o.link) ? `<a href="${esc(o.link)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(o.link)}</a>` : `<span dir="ltr">${esc(o.link)}</span>`;
+  const actions = [];
+  if (o.status === 'review') {
+    actions.push(`<button class="btn btn-sm btn-ghost" data-action="o-link" data-id="${o.id}">ربطه برقم طلب المزوّد</button>`);
+    if (!o.providerOrderId) actions.push(`<button class="btn btn-sm btn-ghost" data-action="o-resend" data-id="${o.id}">إعادة الإرسال للمزوّد</button>`);
+  }
+  if (['pending', 'in_progress', 'processing'].includes(o.status)) actions.push(`<button class="btn btn-sm btn-ghost" data-action="o-check" data-id="${o.id}">فحص الحالة الآن</button>`);
+  if (['review', 'submitting', 'pending', 'in_progress', 'processing'].includes(o.status)) actions.push(`<button class="btn btn-sm btn-danger" data-action="o-refund" data-id="${o.id}">إلغاء وإرجاع المبلغ</button>`);
+  return `<li>
+    <div class="li-top">
+      <div style="min-width:0">
+        <div class="li-title"><span class="num">#${o.id}</span> <span dir="auto">${esc(o.service)}</span></div>
+        <div class="li-sub">${link}</div>
+      </div>
+      <span class="status ${cls}">${esc(label)}</span>
+    </div>
+    <div class="facts">
+      <span>${esc(o.email)}</span>
+      <span>الكمية <b class="num">${fmtInt(o.quantity)}</b></span>
+      <span>دفع <b class="num">${money(o.charge)}</b></span>
+      ${o.refunded ? `<span>استُرجع <b class="num">${money(o.refunded)}</b></span>` : ''}
+      <span>تكلفة <b class="num">${money(o.cost)}</b></span>
+      ${profit !== null ? `<span>ربح <b class="num">${money(profit)}</b></span>` : ''}
+      ${o.providerOrderId ? `<span>رقم المزوّد <b class="num">${esc(o.providerOrderId)}</b></span>` : ''}
+      ${o.remains !== null && o.remains !== undefined ? `<span>المتبقي <b class="num">${fmtInt(o.remains)}</b></span>` : ''}
+      ${o.viaApi ? '<span>عبر API</span>' : ''}
+      <span>${esc(fmtDate(o.createdAt))}</span>
+    </div>
+    ${o.error ? `<div class="error-line">${esc(o.error)}</div>` : ''}
+    ${o.status === 'review' ? '<p class="hint" style="margin-top:6px">لم يتأكد المتجر هل وصل الطلب للمزوّد. ابحث عنه في لوحة المزوّد: إن وجدته اربطه برقمه، وإن لم تجده أعد إرساله أو أرجع المبلغ.</p>' : ''}
+    ${actions.length ? `<div class="row-actions">${actions.join('')}</div>` : ''}
+  </li>`;
+}
+
+// ---------------- users ----------------
+async function loadUsers(page) {
+  if (page) state.uPage = page;
+  const qs = new URLSearchParams({ page: state.uPage, q: $('#u-q').value.trim() });
+  let r;
+  try { r = await api('GET', '/api/admin/users?' + qs); } catch (e) { if (e.code !== 'auth') toast(e.message, true); return; }
+  $('#u-summary').textContent = `${fmtInt(r.total)} عميل`;
+  $('#u-list').innerHTML = r.users.length ? r.users.map((u) => `<li>
+      <div class="li-top">
+        <div style="min-width:0">
+          <div class="li-title" dir="ltr" style="text-align:start">${esc(u.email)}</div>
+          <div class="facts">
+            <span>رقم <b class="num">${u.id}</b></span>
+            <span>الطلبات <b class="num">${fmtInt(u.orders)}</b></span>
+            <span>صرف <b class="num">${money(u.spent)}</b></span>
+            ${u.api ? '<span>يستخدم API</span>' : ''}
+            <span>منذ ${esc(fmtDate(u.created_at))}</span>
+          </div>
+        </div>
+        <div style="text-align:end"><div class="hint">الرصيد</div><b class="num" style="font-size:18px">${money(u.balance)}</b>${u.blocked ? '<div><span class="status s-bad">موقوف</span></div>' : ''}</div>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-sm btn-primary" data-action="u-add" data-id="${u.id}" data-email="${esc(u.email)}">إضافة رصيد</button>
+        <button class="btn btn-sm btn-ghost" data-action="u-sub" data-id="${u.id}" data-email="${esc(u.email)}">خصم رصيد</button>
+        <button class="btn btn-sm btn-ghost" data-action="u-pass" data-id="${u.id}" data-email="${esc(u.email)}">كلمة مرور مؤقتة</button>
+        <button class="btn btn-sm ${u.blocked ? 'btn-ghost' : 'btn-danger'}" data-action="u-block" data-id="${u.id}" data-blocked="${u.blocked ? 0 : 1}">${u.blocked ? 'إلغاء الإيقاف' : 'إيقاف الحساب'}</button>
+      </div>
+      <div class="secret" id="pw-${u.id}" hidden></div>
+    </li>`).join('') : '<li class="empty">لا يوجد عملاء بهذا البحث.</li>';
+  pager($('#u-pager'), r.page, r.pages, loadUsers);
+}
+
+// ---------------- services ----------------
+function serviceFilter() {
+  return { q: $('#s-q').value.trim(), category: $('#s-cat').value, state: $('#s-state').value };
+}
+async function loadServices(page) {
+  if (page) state.sPage = page;
+  const qs = new URLSearchParams({ page: state.sPage, ...serviceFilter() });
+  let r;
+  try { r = await api('GET', '/api/admin/services?' + qs); } catch (e) { if (e.code !== 'auth') toast(e.message, true); return; }
+  state.defaultMargin = r.defaultMargin;
+  state.sTotal = r.total;
+  $('#s-explain').textContent = `العملاء يرون الخدمات «المعروضة» فقط. سعر البيع = سعر المزوّد + نسبة الربح، والخانة الفارغة تعني النسبة الافتراضية (${r.defaultMargin}%). الاسم والفئة والوصف التي تكتبها تظهر في النسخة العربية من المتجر، والنسخة الإنجليزية تبقى بأسماء المزوّد.`;
+  $('#cat-list').innerHTML = r.customCategories.map((c) => `<option value="${esc(c.name)}"></option>`).join('');
+  const sel = $('#s-cat');
+  const current = sel.value;
+  sel.innerHTML = '<option value="">كل الفئات</option>' + r.categories.map((c) => `<option value="${esc(c.category)}">${esc(c.category)} (${c.on_sale}/${c.n})</option>`).join('');
+  sel.value = current;
+  $('#s-count').textContent = `${fmtInt(r.total)} نتيجة:`;
+  $('#s-list').innerHTML = r.items.length ? r.items.map(serviceRow).join('') : '<li class="empty">لا توجد خدمات. اضغط «تحديث الخدمات والأسعار الآن» في الرئيسية.</li>';
+  pager($('#s-pager'), r.page, r.pages, loadServices);
+}
+function serviceRow(s) {
+  const off = !s.enabled || s.missing || !s.supported;
+  const note = s.missing ? '<span class="tag">لم تعد عند المزوّد</span>' : !s.supported ? `<span class="tag">نوع ${esc(s.type)} غير مدعوم</span>` : '';
+  return `<li class="svc ${off ? 'off' : ''}" data-id="${s.id}">
+    <div class="svc-head">
+      <div style="min-width:0">
+        <div class="li-title"><span dir="auto">${esc(s.customName || s.name)}</span>${note}</div>
+        <div class="li-sub">
+          ${s.customName ? `<div dir="auto">${esc(s.name)}</div>` : ''}
+          <div>الفئة: <span dir="auto">${esc(s.customCategory || s.category)}</span>${s.customCategory ? ` (عند المزوّد: <span dir="auto">${esc(s.category)}</span>)` : ''}</div>
+          <div>رقم المزوّد <span class="num">${esc(s.providerId)}</span> — من <span class="num">${fmtInt(s.min)}</span> إلى <span class="num">${fmtInt(s.max)}</span>${s.refill ? ' — يشمل التعويض' : ''}</div>
+        </div>
+      </div>
+      <label class="switch"><input type="checkbox" data-action="s-toggle" ${s.enabled ? 'checked' : ''} ${s.missing || !s.supported ? 'disabled' : ''}> معروضة</label>
+    </div>
+    <div class="svc-controls">
+      <div class="cell">التكلفة لكل 1000<b class="num">${money(s.rate)}</b></div>
+      <div class="cell"><label for="m-${s.id}">نسبة الربح %</label><input class="input" id="m-${s.id}" type="number" min="0" max="1000" step="0.1" dir="ltr" data-action="s-margin" value="${s.margin ?? ''}" placeholder="${state.defaultMargin}"></div>
+      <div class="cell">سعر البيع لكل 1000<b class="num">${money(s.sell)}</b></div>
+      <div class="cell">ربحك لكل 1000<b class="num">${money(s.sell - s.rate)}</b></div>
+    </div>
+    <div><button class="btn btn-sm btn-ghost" type="button" data-action="s-edit" aria-expanded="false">${s.customName ? 'تعديل الاسم والفئة والوصف' : 'تعريب الاسم والفئة والوصف'}</button></div>
+    <form class="svc-edit" hidden>
+      <div class="field">
+        <label for="n-${s.id}">الاسم الذي يراه العملاء</label>
+        <input class="input" id="n-${s.id}" name="customName" dir="auto" maxlength="300" value="${esc(s.customName || '')}" placeholder="${esc(s.name)}">
+      </div>
+      <div class="field">
+        <label for="c-${s.id}">الفئة</label>
+        <input class="input" id="c-${s.id}" name="customCategory" dir="auto" maxlength="200" list="cat-list" value="${esc(s.customCategory || '')}" placeholder="${esc(s.category)}">
+        <span class="hint">اختر فئة كتبتها من قبل أو اكتب جديدة. الخدمات التي لها نفس الفئة تظهر معًا في المتجر.</span>
+      </div>
+      <div class="field">
+        <label for="d-${s.id}">الوصف</label>
+        <textarea class="input" id="d-${s.id}" name="customDesc" dir="auto" maxlength="3000" placeholder="اتركه فارغًا ليظهر وصف المزوّد">${esc(s.customDesc || '')}</textarea>
+      </div>
+      ${s.description ? `<details class="orig"><summary>وصف المزوّد الأصلي</summary><div dir="auto">${esc(s.description)}</div></details>` : ''}
+      <div class="row-actions">
+        <button class="btn btn-sm btn-primary" type="submit">حفظ</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-action="s-edit-cancel">إلغاء</button>
+      </div>
+    </form>
+  </li>`;
+}
+async function updateServices(body, okMsg) {
+  try {
+    await api('POST', '/api/admin/services/update', body);
+    if (okMsg) toast(okMsg);
+    loadServices();
+  } catch (e) { toast(e.message, true); loadServices(); }
+}
+async function bulk(changes, question) {
+  if (!state.sTotal) return;
+  if (!confirm(question.replace('{n}', fmtInt(state.sTotal)))) return;
+  try {
+    const r = await api('POST', '/api/admin/services/bulk', { filter: serviceFilter(), ...changes });
+    toast(`تم تعديل ${fmtInt(r.changed)} خدمة`);
+    loadServices();
+  } catch (e) { toast(e.message, true); }
+}
+
+// ---------------- settings ----------------
+const SETTING_KEYS = ['site_name', 'site_name_en', 'default_margin', 'low_balance_alert', 'support_link', 'topup_text', 'topup_text_en', 'announcement'];
+async function loadSettings() {
+  let r;
+  try { r = await api('GET', '/api/admin/settings'); } catch (e) { if (e.code !== 'auth') toast(e.message, true); return; }
+  for (const k of SETTING_KEYS) $('#st-' + k).value = r.settings[k] ?? '';
+  $('#st-auto_enable_new').checked = !!r.settings.auto_enable_new;
+  const i = r.info;
+  $('#run-info').innerHTML = `
+    <div>المزوّد: ${i.providerConfigured ? `مربوط (<code>${esc(i.providerUrl)}</code>)` : '<b style="color:var(--danger)">غير مربوط</b>'}</div>
+    <div>تنبيهات تيليجرام: ${i.telegramConfigured ? 'مفعّلة' : 'غير مفعّلة'}</div>
+    <div>فحص حالة الطلبات كل ${esc(i.pollSeconds)} ثانية، وتحديث الخدمات كل ${esc(i.syncHours)} ساعات.</div>
+    <div>مكان قاعدة البيانات: <code>${esc(i.dataDir)}</code></div>
+    <div>المفاتيح وكلمة مرور المدير تُغيَّر من إعدادات الاستضافة فقط، ولا تظهر هنا.</div>`;
+}
+$('#settings-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('#st-err').textContent = '';
+  const body = {};
+  for (const k of SETTING_KEYS) body[k] = $('#st-' + k).value;
+  body.auto_enable_new = $('#st-auto_enable_new').checked;
+  try {
+    await api('POST', '/api/admin/settings', body);
+    toast('تم حفظ الإعدادات');
+    $('#brand-site').textContent = body.site_name;
+  } catch (err) {
+    $('#st-err').textContent = err.code === 'bad_link' ? 'رابط الدعم يجب أن يبدأ بـ https://'
+      : err.code === 'bad_margin' ? 'نسبة الربح يجب أن تكون بين 0 و1000.' : err.message;
+  }
+});
+
+// ---------------- shared ----------------
+function pager(el, page, pages, load) {
+  if (pages <= 1) { el.innerHTML = ''; return; }
+  el.innerHTML = `<button class="btn btn-sm btn-ghost" ${page <= 1 ? 'disabled' : ''} data-p="${page - 1}">السابق</button>
+    <span><span class="num">${page}</span> من <span class="num">${pages}</span></span>
+    <button class="btn btn-sm btn-ghost" ${page >= pages ? 'disabled' : ''} data-p="${page + 1}">التالي</button>`;
+  el.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => { load(Number(b.dataset.p)); window.scrollTo(0, 0); }));
+}
+function debounce(fn, ms) { let id; return (...a) => { clearTimeout(id); id = setTimeout(() => fn(...a), ms); }; }
+function askAmount(question) {
+  const raw = prompt(question);
+  if (raw === null) return null;
+  const n = Number(String(raw).replace(',', '.').trim());
+  if (!Number.isFinite(n) || n <= 0) { toast('أدخل مبلغًا صحيحًا أكبر من صفر', true); return null; }
+  return n;
+}
+
+$('#o-q').addEventListener('input', debounce(() => loadOrders(1), 300));
+$('#o-status').addEventListener('change', () => loadOrders(1));
+$('#u-q').addEventListener('input', debounce(() => loadUsers(1), 300));
+$('#s-q').addEventListener('input', debounce(() => loadServices(1), 300));
+$('#s-cat').addEventListener('change', () => loadServices(1));
+$('#s-state').addEventListener('change', () => loadServices(1));
+$('#imp-text').addEventListener('input', () => { $('#imp-err').textContent = ''; });
+
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  const li = el.closest('.svc[data-id]');
+  if (!li) return;
+  const id = Number(li.dataset.id);
+  if (el.dataset.action === 's-toggle') updateServices({ ids: [id], enabled: el.checked }, el.checked ? 'الخدمة معروضة الآن' : 'تم إيقاف الخدمة');
+  if (el.dataset.action === 's-margin') updateServices({ ids: [id], margin: el.value === '' ? null : el.value }, 'تم حفظ النسبة');
+});
+
+document.addEventListener('submit', (e) => {
+  const form = e.target.closest('.svc-edit');
+  if (!form) return;
+  e.preventDefault();
+  const li = form.closest('.svc[data-id]');
+  updateServices({
+    ids: [Number(li.dataset.id)],
+    customName: form.customName.value.trim() || null,
+    customCategory: form.customCategory.value.trim() || null,
+    customDesc: form.customDesc.value.trim() || null,
+  }, 'تم الحفظ');
+});
+
+const IMPORT_ERRORS = {
+  not_found: 'لا توجد خدمة بهذا الرقم. حدّث الخدمات من الرئيسية أو تأكد من الرقم',
+  missing: 'هذه الخدمة لم تعد موجودة عند المزوّد',
+  unsupported: 'نوع هذه الخدمة غير مدعوم في المتجر',
+};
+async function copyFrom(textarea) {
+  try {
+    await navigator.clipboard.writeText(textarea.value);
+    return true;
+  } catch {
+    textarea.focus();
+    textarea.select();
+    try { return document.execCommand('copy'); } catch { return false; }
+  }
+}
+
+document.addEventListener('click', async (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el || el.tagName === 'INPUT') return;
+  const a = el.dataset.action;
+  const id = el.dataset.id;
+  try {
+    if (a === 'sync') {
+      el.disabled = true;
+      el.textContent = 'جارٍ التحديث…';
+      try {
+        const r = await api('POST', '/api/admin/sync', {});
+        toast(`تم: ${fmtInt(r.total)} خدمة عند المزوّد، ${fmtInt(r.added)} جديدة، ${fmtInt(r.missing)} أُزيلت`);
+        loadHome();
+      } finally {
+        el.disabled = false;
+        el.textContent = 'تحديث الخدمات والأسعار الآن';
+      }
+    } else if (a === 'orders-reload') loadOrders();
+    else if (a === 'o-refund') {
+      if (!confirm(`إلغاء الطلب #${id} وإرجاع المبلغ لمحفظة العميل؟ إن كان المزوّد ينفّذه فعلًا ستتحمّل تكلفته.`)) return;
+      const r = await api('POST', `/api/admin/orders/${id}/refund`, {});
+      toast(`أُرجع ${money(r.refunded)} للعميل`);
+      loadOrders();
+    } else if (a === 'o-resend') {
+      if (!confirm(`إعادة إرسال الطلب #${id} للمزوّد؟ تأكد أولًا أنه غير موجود في لوحة المزوّد حتى لا يتكرر.`)) return;
+      const r = await api('POST', `/api/admin/orders/${id}/resend`, {});
+      toast(r.status === 'pending' ? 'وصل الطلب للمزوّد' : r.status === 'failed' ? 'رفضه المزوّد وأُرجع المبلغ للعميل' : 'لم يتأكد الإرسال بعد، راجعه مرة أخرى');
+      loadOrders();
+    } else if (a === 'o-link') {
+      const pid = prompt('رقم الطلب كما يظهر في لوحة المزوّد:');
+      if (!pid) return;
+      await api('POST', `/api/admin/orders/${id}/link`, { providerOrderId: pid.trim() });
+      toast('تم الربط، وستتحدّث حالته تلقائيًا');
+      loadOrders();
+    } else if (a === 'o-check') {
+      const r = await api('POST', `/api/admin/orders/${id}/check`, {});
+      toast(`الحالة: ${(STATUS[r.status] || [r.status])[0]}`);
+      loadOrders();
+    } else if (a === 'u-add' || a === 'u-sub') {
+      const amount = askAmount(`${a === 'u-add' ? 'المبلغ المُضاف إلى' : 'المبلغ المخصوم من'} رصيد ${el.dataset.email} (${currency}):`);
+      if (amount === null) return;
+      const note = prompt('ملاحظة تظهر للعميل في سجل الحركات (اختياري):', a === 'u-add' ? 'شحن رصيد' : '') ?? '';
+      const r = await api('POST', `/api/admin/users/${id}/balance`, { amount: a === 'u-add' ? amount : -amount, note });
+      toast(`الرصيد الجديد: ${money(r.balance)}`);
+      loadUsers();
+    } else if (a === 'u-pass') {
+      if (!confirm(`إنشاء كلمة مرور مؤقتة لـ ${el.dataset.email}؟ ستتوقف كلمة المرور القديمة ويُسجَّل خروجه.`)) return;
+      const r = await api('POST', `/api/admin/users/${id}/password`, {});
+      const box = $('#pw-' + id);
+      box.textContent = r.password;
+      box.hidden = false;
+      toast('أرسل كلمة المرور المؤقتة للعميل، ويمكنه تغييرها من صفحة المحفظة بعد الدخول');
+    } else if (a === 'u-block') {
+      const block = el.dataset.blocked === '1';
+      if (block && !confirm('إيقاف هذا الحساب؟ لن يستطيع الدخول أو الطلب.')) return;
+      await api('POST', `/api/admin/users/${id}/block`, { blocked: block });
+      toast(block ? 'تم إيقاف الحساب' : 'تم إلغاء الإيقاف');
+      loadUsers();
+    } else if (a === 's-edit' || a === 's-edit-cancel') {
+      const li = el.closest('.svc[data-id]');
+      const form = li.querySelector('.svc-edit');
+      form.hidden = a === 's-edit-cancel' ? true : !form.hidden;
+      li.querySelector('[data-action="s-edit"]').setAttribute('aria-expanded', String(!form.hidden));
+      if (!form.hidden) form.customName.focus();
+    } else if (a === 'import') {
+      const err = $('#imp-err');
+      err.textContent = '';
+      const text = $('#imp-text').value;
+      if (!text.trim()) { err.textContent = 'الصق القائمة أولًا.'; return; }
+      const hide = $('#imp-hide').checked;
+      if (hide && !confirm('ستُوقف كل الخدمات غير الموجودة في القائمة، فلا يراها العملاء. متابعة؟')) return;
+      el.disabled = true;
+      try {
+        const r = await api('POST', '/api/admin/services/import', { text, hideOthers: hide });
+        if (r.errors.length) {
+          err.innerHTML = 'لم يتغيّر شيء. صحّح هذه الأسطر ثم أعد المحاولة:<br>' +
+            r.errors.map((x) => `السطر ${x.line} (${esc(x.id || '—')}): ${esc(IMPORT_ERRORS[x.error] || x.error)}`).join('<br>');
+          return;
+        }
+        toast(`تم: ${fmtInt(r.applied)} خدمة معروضة${r.hidden ? `، وأُوقفت ${fmtInt(r.hidden)} خدمة أخرى` : ''}`);
+        $('#imp-text').value = '';
+        $('#imp-hide').checked = false;
+        loadServices(1);
+      } finally {
+        el.disabled = false;
+      }
+    } else if (a === 'export') {
+      const r = await api('GET', '/api/admin/services/export?' + new URLSearchParams(serviceFilter()));
+      $('#exp-text').value = r.text;
+      $('#exp-note').textContent = r.count < r.total
+        ? `هذه أول ${fmtInt(r.count)} من ${fmtInt(r.total)} خدمة. ضيّق البحث لتحصل على الباقي.`
+        : `${fmtInt(r.count)} خدمة، كل سطر: الرقم | الاسم | الفئة | التكلفة | الحد الأدنى والأقصى | التعويض.`;
+      $('#export-box').hidden = false;
+      $('#export-box').scrollIntoView({ block: 'nearest' });
+    } else if (a === 'copy-export') {
+      toast(await copyFrom($('#exp-text')) ? 'تم النسخ' : 'حدّد النص وانسخه يدويًا', false);
+    } else if (a === 'close-export') {
+      $('#export-box').hidden = true;
+    } else if (a === 'bulk-category') {
+      const raw = prompt(`الفئة لكل الخدمات المطابقة (${fmtInt(state.sTotal)}). اتركها فارغة لإرجاع فئات المزوّد:`);
+      if (raw === null) return;
+      bulk({ customCategory: raw.trim() || null }, 'وضع {n} خدمة في هذه الفئة؟');
+    } else if (a === 'bulk-on') bulk({ enabled: true }, 'عرض كل الخدمات المطابقة للبحث ({n})؟');
+    else if (a === 'bulk-off') bulk({ enabled: false }, 'إيقاف كل الخدمات المطابقة للبحث ({n})؟');
+    else if (a === 'bulk-margin') {
+      const raw = prompt(`نسبة الربح % لكل الخدمات المطابقة (${fmtInt(state.sTotal)}). اتركها فارغة للرجوع إلى النسبة الافتراضية:`);
+      if (raw === null) return;
+      bulk({ margin: raw.trim() === '' ? null : raw.trim() }, 'تطبيق النسبة على {n} خدمة؟');
+    }
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+
+// ---------------- start ----------------
+(async () => {
+  try {
+    const c = await fetch('/api/config').then((r) => r.json());
+    $('#brand-site').textContent = c.siteName || '';
+    currency = c.currency || 'USD';
+  } catch {}
+  try {
+    await api('GET', '/api/admin/me');
+    showApp();
+  } catch {
+    showLogin();
+  }
+})();
+})();
+</script>
+</body>
+</html>
